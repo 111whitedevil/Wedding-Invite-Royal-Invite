@@ -11,9 +11,8 @@
     :root {
       --burgundy-deep: #3b0c15;
       --burgundy: #5c1624;
-      --burgundy-soft: rgba(92, 22, 36, 0.90);
+      --burgundy-soft: rgba(92, 22, 36, 0.92);
       --ivory: #faf2e6;
-      --cream: #f1e4d0;
       --gold: #c69f59;
       --gold-light: #e8d2a6;
       --text: #3a1f24;
@@ -30,7 +29,7 @@
       background: var(--burgundy-deep);
       font-family: 'Cormorant Garamond', serif;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
       overflow-x: hidden;
     }
 
@@ -39,11 +38,11 @@
     /* Audio Button */
     .audio-btn {
       position: fixed;
-      top: 16px;
+      top: 14px;
       right: calc(50% - 204px);
       z-index: 950;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--gold);
       background: rgba(59, 12, 21, 0.88);
@@ -52,10 +51,10 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 15px;
+      font-size: 14px;
       backdrop-filter: blur(4px);
     }
-    @media (max-width: 460px) { .audio-btn { right: 16px; } }
+    @media (max-width: 460px) { .audio-btn { right: 14px; } }
 
     /* =========================================
        ROYAL SPLIT-CURTAIN OPENING (BURGUNDY)
@@ -148,7 +147,7 @@
     }
 
     /* =========================================
-       APP CONTAINER & SEAMLESS TWO-PAGE STAGE
+       APP CONTAINER & FULL-SITE STICKY BACKGROUND
        ========================================= */
     .app {
       max-width: 440px;
@@ -159,11 +158,11 @@
       background: var(--ivory);
     }
 
-    /* Seamless Sticky Background (Like Nikhil & Jaya) */
     .royal-stage {
       position: relative;
     }
 
+    /* Sticky Background runs behind EVERY SINGLE PAGE */
     .royal-bg-sticky {
       position: sticky;
       top: 0;
@@ -180,7 +179,7 @@
       margin-top: -100vh;
     }
 
-    /* First 2 Full-Screen Snap Pages */
+    /* All pages stay strictly inside the ivory Jharokha arch */
     .royal-page {
       min-height: 100vh;
       display: flex;
@@ -188,21 +187,22 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 112px 46px 92px;
+      padding: 138px 66px 96px;
       background: transparent;
       position: relative;
       scroll-snap-align: start;
     }
 
-    /* Smooth Blur/Scale Reveal Transition (Same as Nikhil & Jaya) */
+    /* Smooth Blur/Scale Reveal Transition */
     .reveal {
+      width: 100%;
       opacity: 0;
-      transform: translateY(38px) scale(0.96);
+      transform: translateY(34px) scale(0.96);
       filter: blur(2px);
       transition:
-        opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.85s ease;
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.8s ease;
       will-change: opacity, transform, filter;
     }
 
@@ -212,59 +212,48 @@
       filter: blur(0);
     }
 
-    /* Soft fade from Jharokha into rest of the sections */
-    .royal-stage::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 60px;
-      background: linear-gradient(to bottom, transparent, var(--ivory));
-      z-index: 3;
-      pointer-events: none;
-    }
-
     .eyebrow {
       font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      letter-spacing: 3px;
+      font-size: 9px;
+      letter-spacing: 2.6px;
       text-transform: uppercase;
       color: #8c5a32;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
+    /* PAGE 1: HERO */
     .hero-names {
       font-family: 'Great Vibes', cursive;
-      font-size: 52px;
+      font-size: 48px;
       line-height: 1.05;
       color: var(--burgundy);
-      margin: 4px 0;
+      margin: 2px 0;
     }
 
     .hero-amp {
       font-family: 'Cinzel', serif;
-      font-size: 20px;
+      font-size: 18px;
       color: var(--gold);
       margin: 4px 0;
     }
 
     .hero-parents {
-      font-size: 14px;
+      font-size: 13px;
       font-style: italic;
       color: var(--muted);
-      max-width: 260px;
+      max-width: 240px;
       margin: 2px auto 0;
     }
 
     .hero-tag {
-      margin-top: 18px;
-      padding: 6px 16px;
+      display: inline-block;
+      margin-top: 16px;
+      padding: 5px 14px;
       border-top: 1px solid rgba(198,161,91,0.7);
       border-bottom: 1px solid rgba(198,161,91,0.7);
       font-family: 'Cinzel', serif;
-      font-size: 11px;
-      letter-spacing: 2.5px;
+      font-size: 10px;
+      letter-spacing: 2.2px;
       color: var(--burgundy);
     }
 
@@ -274,7 +263,7 @@
       left: 50%;
       transform: translateX(-50%);
       font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
+      font-size: 8.5px;
       letter-spacing: 2.5px;
       text-transform: uppercase;
       color: var(--burgundy);
@@ -286,73 +275,20 @@
       50% { transform: translate(-50%, 6px); }
     }
 
-    /* Page 2 Save The Date & Countdown Banner */
-    .date-banner {
-      width: 100%;
-      border: 1.5px solid var(--gold);
-      padding: 32px 18px;
-      background: var(--burgundy-soft);
-      color: var(--ivory);
-      border-radius: 8px;
-      box-shadow: 0 12px 30px rgba(59, 12, 21, 0.25);
-    }
-    .date-banner .eyebrow { color: var(--gold-light); }
-
-    .date-big {
-      font-family: 'Cinzel', serif;
-      font-size: 30px;
-      letter-spacing: 3px;
-      color: var(--gold-light);
-      margin: 8px 0;
-    }
-
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(198,161,91,0.35);
-    }
-    .c-num {
-      font-family: 'Cinzel', serif;
-      font-size: 24px;
-      color: var(--ivory);
-    }
-    .c-lbl {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 8px;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      margin-top: 4px;
-    }
-
-    /* Standard Ivory & Cream Sections below Page 2 */
-    section.std {
-      padding: 52px 26px;
-      text-align: center;
-      background: var(--ivory);
-      position: relative;
-    }
-    section.std.cream {
-      background: var(--cream);
-    }
-
     .section-title {
       font-family: 'Cinzel', serif;
-      font-size: 22px;
-      letter-spacing: 3px;
+      font-size: 18px;
+      letter-spacing: 2.6px;
       text-transform: uppercase;
       color: var(--burgundy);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .ornament {
-      width: 110px;
+      width: 90px;
       height: 1px;
       background: var(--gold);
-      margin: 12px auto 24px;
+      margin: 8px auto 16px;
       position: relative;
     }
     .ornament::after {
@@ -363,20 +299,66 @@
       transform: translate(-50%, -50%);
       background: var(--ivory);
       color: var(--gold);
-      padding: 0 7px;
-      font-size: 9px;
+      padding: 0 6px;
+      font-size: 8px;
     }
-    section.std.cream .ornament::after { background: var(--cream); }
 
-    /* Gallery Slider */
+    /* PAGE 2: COMPACT SAVE THE DATE & COUNTDOWN (Fits inside arch) */
+    .date-banner {
+      width: 100%;
+      max-width: 255px;
+      margin: 0 auto;
+      border: 1px solid var(--gold);
+      padding: 26px 14px;
+      background: var(--burgundy-soft);
+      color: var(--ivory);
+      border-radius: 8px;
+      box-shadow: 0 10px 24px rgba(59, 12, 21, 0.2);
+    }
+    .date-banner .eyebrow { color: var(--gold-light); font-size: 8.5px; }
+
+    .date-big {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      margin: 6px 0 4px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(198,161,91,0.35);
+    }
+    .c-num {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      color: var(--ivory);
+      line-height: 1.1;
+    }
+    .c-lbl {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 6.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-top: 3px;
+    }
+
+    /* PAGE 3: COMPACT GALLERY SLIDER */
     .gallery-frame {
       position: relative;
-      max-width: 340px;
+      width: 100%;
+      max-width: 236px;
       margin: 0 auto;
-      padding: 8px;
-      border: 1.5px solid var(--gold);
+      padding: 6px;
+      border: 1px solid var(--gold);
       background: var(--ivory);
       border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(59, 12, 21, 0.12);
     }
     .slides {
       position: relative;
@@ -395,7 +377,7 @@
       justify-content: center;
       color: var(--gold-light);
       font-family: 'Cinzel', serif;
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 2px;
     }
     .slide.active { opacity: 1; }
@@ -404,12 +386,12 @@
     .dots {
       display: flex;
       justify-content: center;
-      gap: 8px;
-      margin-top: 16px;
+      gap: 6px;
+      margin-top: 12px;
     }
     .dot {
-      width: 22px;
-      height: 3px;
+      width: 16px;
+      height: 2.5px;
       border: none;
       background: rgba(198,161,91,0.4);
       cursor: pointer;
@@ -417,76 +399,85 @@
     }
     .dot.active { background: var(--burgundy); }
 
-    /* Itinerary Cards */
+    /* PAGE 4: COMPACT ITINERARY CARDS */
+    .event-list {
+      width: 100%;
+      max-width: 256px;
+      margin: 0 auto;
+    }
     .event-item {
       text-align: left;
-      padding: 20px 18px;
-      border-left: 3px solid var(--burgundy);
-      background: rgba(250, 242, 230, 0.85);
-      margin-bottom: 16px;
+      padding: 12px 13px;
+      border-left: 2.5px solid var(--burgundy);
+      background: rgba(250, 242, 230, 0.88);
+      margin-bottom: 10px;
       border-radius: 0 6px 6px 0;
-      box-shadow: 0 4px 14px rgba(59, 12, 21, 0.07);
+      box-shadow: 0 3px 10px rgba(59, 12, 21, 0.08);
     }
     .ev-date {
       font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 1.8px;
+      font-size: 8px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       color: #8c5a32;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     .ev-title {
       font-family: 'Cinzel', serif;
-      font-size: 17px;
-      letter-spacing: 1.2px;
+      font-size: 13.5px;
+      letter-spacing: 0.8px;
       color: var(--burgundy);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     .ev-venue {
-      font-size: 15.5px;
+      font-size: 12.5px;
       font-style: italic;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 5px;
     }
     .ev-btn {
       display: inline-block;
       font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      letter-spacing: 1.8px;
+      font-size: 8px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--burgundy);
       text-decoration: none;
       border-bottom: 1px solid var(--gold);
-      padding-bottom: 2px;
+      padding-bottom: 1px;
     }
 
-    /* Dress Code Palette */
+    /* PAGE 5: COMPACT DRESS CODE & FOOTER */
     .palette {
       display: flex;
       justify-content: center;
-      gap: 24px;
-      margin-top: 22px;
+      gap: 16px;
+      margin: 14px 0 24px;
     }
     .swatch {
-      width: 46px;
-      height: 46px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
-      margin: 0 auto 8px;
+      margin: 0 auto 5px;
     }
     .sw-name {
       font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      letter-spacing: 1.4px;
+      font-size: 8px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--muted);
     }
 
-    footer {
-      padding: 50px 24px 66px;
-      background: var(--burgundy-deep);
+    .footer-box {
+      width: 100%;
+      max-width: 245px;
+      margin: 0 auto;
+      padding: 22px 14px;
+      background: var(--burgundy-soft);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
       color: var(--ivory);
-      text-align: center;
     }
   </style>
 </head>
@@ -512,11 +503,12 @@
 
   <main class="app">
 
-    <!-- SEAMLESS STICKY TWO-PAGE STAGE (SAME AS NIKHIL & JAYA) -->
+    <!-- SINGLE STICKY BACKGROUND STAGE FOR ALL PAGES -->
     <div class="royal-stage">
       <div class="royal-bg-sticky"></div>
 
       <div class="royal-pages-content">
+
         <!-- PAGE 1: HERO -->
         <section class="royal-page" id="page1">
           <div class="reveal visible">
@@ -531,102 +523,113 @@
           <div class="scroll-hint">Scroll ↓</div>
         </section>
 
-        <!-- PAGE 2: SAVE THE DATE & COUNTDOWN -->
+        <!-- PAGE 2: SAVE THE DATE & COUNTDOWN (Compact & Centered) -->
         <section class="royal-page" id="page2">
-          <div class="date-banner reveal">
-            <div class="eyebrow">Save The Date</div>
-            <div class="date-big">16 · 02 · 2027</div>
-            <div style="font-family:'Montserrat',sans-serif; font-size:9.5px; letter-spacing:2.4px; color:var(--gold-light);">
-              UDAIPUR, RAJASTHAN
-            </div>
+          <div class="reveal">
+            <div class="date-banner">
+              <div class="eyebrow">Save The Date</div>
+              <div class="date-big">16 · 02 · 2027</div>
+              <div style="font-family:'Montserrat',sans-serif; font-size:8px; letter-spacing:2px; color:var(--gold-light);">
+                UDAIPUR, RAJASTHAN
+              </div>
 
-            <div class="countdown">
-              <div><div class="c-num" id="days">00</div><div class="c-lbl">Days</div></div>
-              <div><div class="c-num" id="hours">00</div><div class="c-lbl">Hours</div></div>
-              <div><div class="c-num" id="minutes">00</div><div class="c-lbl">Minutes</div></div>
-              <div><div class="c-num" id="seconds">00</div><div class="c-lbl">Seconds</div></div>
+              <div class="countdown">
+                <div><div class="c-num" id="days">00</div><div class="c-lbl">Days</div></div>
+                <div><div class="c-num" id="hours">00</div><div class="c-lbl">Hours</div></div>
+                <div><div class="c-num" id="minutes">00</div><div class="c-lbl">Min</div></div>
+                <div><div class="c-num" id="seconds">00</div><div class="c-lbl">Sec</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="scroll-hint">Scroll ↓</div>
+        </section>
+
+        <!-- PAGE 3: PHOTO GALLERY (Inside same background) -->
+        <section class="royal-page" id="page3">
+          <div class="reveal">
+            <div class="eyebrow">Our Moments</div>
+            <div class="section-title">The Gallery</div>
+            <div class="ornament"></div>
+
+            <div class="gallery-frame">
+              <div class="slides">
+                <div class="slide active"><img src="photo1.jpg" alt="1" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 1';" /></div>
+                <div class="slide"><img src="photo2.jpg" alt="2" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 2';" /></div>
+                <div class="slide"><img src="photo3.jpg" alt="3" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 3';" /></div>
+                <div class="slide"><img src="photo4.jpg" alt="4" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 4';" /></div>
+                <div class="slide"><img src="photo5.jpg" alt="5" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 5';" /></div>
+                <div class="slide"><img src="photo6.jpg" alt="6" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 6';" /></div>
+              </div>
+            </div>
+            <div class="dots" id="dots"></div>
+          </div>
+        </section>
+
+        <!-- PAGE 4: ITINERARY (Inside same background) -->
+        <section class="royal-page" id="page4">
+          <div class="reveal">
+            <div class="eyebrow">The Celebrations</div>
+            <div class="section-title">Itinerary</div>
+            <div class="ornament"></div>
+
+            <div class="event-list">
+              <div class="event-item">
+                <div class="ev-date">14 Feb 2027 · 02:00 PM</div>
+                <div class="ev-title">Mehndi &amp; Hi-Tea</div>
+                <div class="ev-venue">Courtyard Lawns, Lakeview Palace</div>
+                <a class="ev-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location →</a>
+              </div>
+
+              <div class="event-item">
+                <div class="ev-date">15 Feb 2027 · 07:30 PM</div>
+                <div class="ev-title">Ring Ceremony &amp; Sangeet</div>
+                <div class="ev-venue">Grand Darbar Hall, Lakeview Palace</div>
+                <a class="ev-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location →</a>
+              </div>
+
+              <div class="event-item">
+                <div class="ev-date">16 Feb 2027 · 09:30 AM</div>
+                <div class="ev-title">Haldi Ceremony</div>
+                <div class="ev-venue">Sunset Terrace, Lakeview Palace</div>
+                <a class="ev-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location →</a>
+              </div>
+
+              <div class="event-item">
+                <div class="ev-date">16 Feb 2027 · 07:00 PM</div>
+                <div class="ev-title">Baraat, Pheras &amp; Dinner</div>
+                <div class="ev-venue">Lakeview Heritage Palace, Udaipur</div>
+                <a class="ev-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location →</a>
+              </div>
             </div>
           </div>
         </section>
+
+        <!-- PAGE 5: DRESS CODE & FOOTER (Inside same background) -->
+        <section class="royal-page" id="page5">
+          <div class="reveal">
+            <div class="eyebrow">Dress Code</div>
+            <div class="section-title">Royal Palette</div>
+            <div class="ornament"></div>
+            <p style="font-size:13.5px; color:var(--muted); max-width:220px; margin:0 auto;">
+              Shades of rich burgundy, ivory cream, and antique gold.
+            </p>
+            <div class="palette">
+              <div><div class="swatch" style="background:#5c1624;"></div><div class="sw-name">Burgundy</div></div>
+              <div><div class="swatch" style="background:#faf2e6;"></div><div class="sw-name">Ivory</div></div>
+              <div><div class="swatch" style="background:#c69f59;"></div><div class="sw-name">Gold</div></div>
+            </div>
+
+            <div class="footer-box">
+              <div style="font-family:'Great Vibes',cursive; font-size:34px; color:var(--gold-light); line-height:1.1;">Aarav &amp; Meera</div>
+              <div style="font-family:'Montserrat',sans-serif; font-size:8px; letter-spacing:2.5px; text-transform:uppercase; color:var(--ivory); margin-top:6px;">
+                #AaravKiMeera · dishya.co
+              </div>
+            </div>
+          </div>
+        </section>
+
       </div>
     </div>
-
-    <!-- 3. PHOTO GALLERY -->
-    <section class="std reveal">
-      <div class="eyebrow">Our Moments</div>
-      <div class="section-title">The Gallery</div>
-      <div class="ornament"></div>
-
-      <div class="gallery-frame">
-        <div class="slides">
-          <div class="slide active"><img src="photo1.jpg" alt="1" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 1';" /></div>
-          <div class="slide"><img src="photo2.jpg" alt="2" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 2';" /></div>
-          <div class="slide"><img src="photo3.jpg" alt="3" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 3';" /></div>
-          <div class="slide"><img src="photo4.jpg" alt="4" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 4';" /></div>
-          <div class="slide"><img src="photo5.jpg" alt="5" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 5';" /></div>
-          <div class="slide"><img src="photo6.jpg" alt="6" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 6';" /></div>
-        </div>
-      </div>
-      <div class="dots" id="dots"></div>
-    </section>
-
-    <!-- 4. ITINERARY -->
-    <section class="std cream reveal">
-      <div class="eyebrow">The Celebrations</div>
-      <div class="section-title">Itinerary</div>
-      <div class="ornament"></div>
-
-      <div class="event-item">
-        <div class="ev-date">14 Feb 2027 · 02:00 PM</div>
-        <div class="ev-title">Mehndi &amp; Hi-Tea</div>
-        <div class="ev-venue">Courtyard Lawns, Lakeview Palace</div>
-        <a class="ev-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location →</a>
-      </div>
-
-      <div class="event-item">
-        <div class="ev-date">15 Feb 2027 · 07:30 PM</div>
-        <div class="ev-title">Ring Ceremony &amp; Sangeet</div>
-        <div class="ev-venue">Grand Darbar Hall, Lakeview Palace</div>
-        <a class="ev-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location →</a>
-      </div>
-
-      <div class="event-item">
-        <div class="ev-date">16 Feb 2027 · 09:30 AM</div>
-        <div class="ev-title">Haldi Ceremony</div>
-        <div class="ev-venue">Sunset Terrace, Lakeview Palace</div>
-        <a class="ev-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location →</a>
-      </div>
-
-      <div class="event-item">
-        <div class="ev-date">16 Feb 2027 · 07:00 PM</div>
-        <div class="ev-title">Baraat, Pheras &amp; Dinner</div>
-        <div class="ev-venue">Lakeview Heritage Palace, Udaipur</div>
-        <a class="ev-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location →</a>
-      </div>
-    </section>
-
-    <!-- 5. DRESS CODE -->
-    <section class="std reveal">
-      <div class="eyebrow">Dress Code</div>
-      <div class="section-title">Royal Palette</div>
-      <div class="ornament"></div>
-      <p style="font-size:15.5px; color:var(--muted); max-width:300px; margin:0 auto;">
-        Shades of rich burgundy, ivory cream, and antique gold.
-      </p>
-      <div class="palette">
-        <div><div class="swatch" style="background:#5c1624;"></div><div class="sw-name">Burgundy</div></div>
-        <div><div class="swatch" style="background:#faf2e6;"></div><div class="sw-name">Ivory</div></div>
-        <div><div class="swatch" style="background:#c69f59;"></div><div class="sw-name">Gold</div></div>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-      <div style="font-family:'Great Vibes',cursive; font-size:44px; color:var(--gold-light);">Aarav &amp; Meera</div>
-      <div style="font-family:'Montserrat',sans-serif; font-size:9.5px; letter-spacing:3px; text-transform:uppercase; color:#e0cfbc; margin-top:8px;">
-        #AaravKiMeera · dishya.co
-      </div>
-    </footer>
 
   </main>
 
@@ -665,17 +668,17 @@
       }
     });
 
-    // 2. Smooth Scroll Transition (Same as Nikhil & Jaya)
+    // 2. Smooth Scroll Transition on all pages
     const revealItems = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-        } else if (entry.target.closest('.royal-page')) {
+        } else {
           entry.target.classList.remove('visible');
         }
       });
-    }, { threshold: 0.22 });
+    }, { threshold: 0.2 });
     revealItems.forEach(el => observer.observe(el));
 
     // 3. Countdown
