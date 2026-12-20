@@ -180,18 +180,30 @@
     }
 
     /* All pages stay strictly inside the ivory Jharokha arch */
-    .royal-page {
+        .royal-page {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 138px 66px 96px;
+      padding: 175px 80px 90px;
       background: transparent;
       position: relative;
       scroll-snap-align: start;
     }
+
+    /* Gallery & Itinerary pushed lower to clear lamps */
+    #page3 {
+      justify-content: flex-start;
+      padding-top: 225px;
+    }
+
+    #page4 {
+      justify-content: flex-start;
+      padding-top: 190px;
+    }
+
 
     /* Smooth Blur/Scale Reveal Transition */
     .reveal {
@@ -349,17 +361,18 @@
     }
 
     /* PAGE 3: COMPACT GALLERY SLIDER */
-    .gallery-frame {
+        .gallery-frame {
       position: relative;
       width: 100%;
-      max-width: 236px;
+      max-width: 205px;
       margin: 0 auto;
-      padding: 6px;
+      padding: 5px;
       border: 1px solid var(--gold);
       background: var(--ivory);
       border-radius: 4px;
       box-shadow: 0 8px 20px rgba(59, 12, 21, 0.12);
     }
+
     .slides {
       position: relative;
       width: 100%;
@@ -400,52 +413,53 @@
     .dot.active { background: var(--burgundy); }
 
     /* PAGE 4: COMPACT ITINERARY CARDS */
-    .event-list {
+        .event-list {
       width: 100%;
-      max-width: 256px;
+      max-width: 215px;
       margin: 0 auto;
     }
     .event-item {
       text-align: left;
-      padding: 12px 13px;
+      padding: 9px 11px;
       border-left: 2.5px solid var(--burgundy);
-      background: rgba(250, 242, 230, 0.88);
-      margin-bottom: 10px;
-      border-radius: 0 6px 6px 0;
-      box-shadow: 0 3px 10px rgba(59, 12, 21, 0.08);
+      background: rgba(250, 242, 230, 0.90);
+      margin-bottom: 8px;
+      border-radius: 0 5px 5px 0;
+      box-shadow: 0 2px 8px rgba(59, 12, 21, 0.08);
     }
     .ev-date {
       font-family: 'Montserrat', sans-serif;
-      font-size: 8px;
-      letter-spacing: 1.5px;
+      font-size: 7.5px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: #8c5a32;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
     .ev-title {
       font-family: 'Cinzel', serif;
-      font-size: 13.5px;
-      letter-spacing: 0.8px;
+      font-size: 12px;
+      letter-spacing: 0.6px;
       color: var(--burgundy);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
     .ev-venue {
-      font-size: 12.5px;
+      font-size: 11px;
       font-style: italic;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .ev-btn {
       display: inline-block;
       font-family: 'Montserrat', sans-serif;
-      font-size: 8px;
-      letter-spacing: 1.4px;
+      font-size: 7.5px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--burgundy);
       text-decoration: none;
       border-bottom: 1px solid var(--gold);
       padding-bottom: 1px;
     }
+
 
     /* PAGE 5: COMPACT DRESS CODE & FOOTER */
     .palette {
