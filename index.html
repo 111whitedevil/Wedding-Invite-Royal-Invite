@@ -3,511 +3,351 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atharv &amp; Ananya | Royal Wedding Invitation</title>
+  <title>Aarav &amp; Meera | Royal Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-cream: #f9f2e7;
-      --bg-sand: #ebdcb9;
-      --brown: #4a3321;
-      --brown-light: #7a583e;
-      --gold: #c59b48;
-      --gold-dark: #a27b31;
-      --gold-soft: rgba(197, 155, 72, 0.45);
+      --emerald-deep: #0e241b;
+      --emerald: #17352a;
+      --ivory: #fbf6ec;
+      --cream: #f2e8d5;
+      --gold: #c6a15b;
+      --gold-light: #e8d2a6;
+      --text: #2c2119;
+      --muted: #6e5c4c;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      scroll-behavior: smooth;
-      scroll-snap-type: y proximity;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      background: #1c1510;
+      background: var(--emerald-deep);
       font-family: 'Cormorant Garamond', serif;
-      color: var(--brown);
+      color: var(--text);
       line-height: 1.5;
       overflow-x: hidden;
     }
 
     body.locked { overflow: hidden; height: 100vh; }
 
-    .app {
-      max-width: 440px;
-      margin: 0 auto;
-      background: var(--bg-cream);
-      min-height: 100vh;
-      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
-      position: relative;
-    }
-
-    /* Floating Audio Button */
+    /* Audio Button */
     .audio-btn {
       position: fixed;
-      top: 18px;
+      top: 16px;
       right: calc(50% - 204px);
-      z-index: 900;
-      width: 40px;
-      height: 40px;
+      z-index: 950;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background: rgba(249, 242, 231, 0.9);
-      color: var(--brown);
+      border: 1px solid var(--gold);
+      background: rgba(14, 36, 27, 0.85);
+      color: var(--gold-light);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 16px;
-      box-shadow: 0 4px 15px rgba(74, 51, 33, 0.2);
-      transition: transform 0.2s ease;
+      font-size: 15px;
+      backdrop-filter: blur(4px);
     }
-    .audio-btn:active { transform: scale(0.9); }
+    @media (max-width: 460px) { .audio-btn { right: 16px; } }
 
-    @media (max-width: 460px) { .audio-btn { right: 18px; } }
-
-    /* ============================================================
-       3D ROYAL ENVELOPE OPENING OVERLAY
-       ============================================================ */
-    .envelope-overlay {
+    /* =========================================
+       ROYAL SPLIT-CURTAIN OPENING (NO ENVELOPE)
+       ========================================= */
+    .curtain-overlay {
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background: radial-gradient(circle at center, #2d1f14 0%, #110905 100%);
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      transition: opacity 1.2s ease, visibility 1.2s ease;
-      perspective: 1000px;
+      pointer-events: auto;
+      transition: visibility 1.2s ease;
     }
 
-    .envelope-overlay.hidden {
-      opacity: 0;
+    .curtain-overlay.open {
+      pointer-events: none;
       visibility: hidden;
+    }
+
+    .curtain-panel {
+      width: 50%;
+      height: 100%;
+      background:
+        linear-gradient(135deg, rgba(198,161,91,0.08) 0%, transparent 60%),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 2px, transparent 2px, transparent 18px),
+        linear-gradient(180deg, #17352a 0%, #0b1c15 100%);
+      transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
+      position: relative;
+    }
+
+    .curtain-left {
+      border-right: 1.5px solid var(--gold);
+    }
+
+    .curtain-right {
+      border-left: 1.5px solid var(--gold);
+    }
+
+    .curtain-overlay.open .curtain-left {
+      transform: translateX(-100%);
+    }
+
+    .curtain-overlay.open .curtain-right {
+      transform: translateX(100%);
+    }
+
+    /* Center Gold Crest Button */
+    .crest-trigger {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1010;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .curtain-overlay.open + .crest-trigger,
+    .crest-trigger.hide {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.85);
       pointer-events: none;
     }
 
-    .envelope {
-      width: 100%;
-      max-width: 370px;
-      aspect-ratio: 3 / 4.2;
-      background: #ebdcb9;
-      border: 3px double var(--gold);
-      border-radius: 12px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      overflow: hidden;
-      transition: transform 1.2s ease-in-out;
-    }
-
-    .envelope.open {
-      transform: translateY(-100vh) rotateX(15deg);
-    }
-
-    /* Outer floral patterns & border */
-    .env-border {
-      position: absolute;
-      inset: 12px;
-      border: 1px solid var(--gold-dark);
-      border-radius: 8px;
-    }
-
-    .env-art {
-      position: absolute;
-      inset: 18px;
-      border: 1px dashed rgba(162, 123, 49, 0.5);
-      border-radius: 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 30px 15px;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(197, 155, 72, 0.15), transparent 70%),
-        url('https://www.transparenttextures.com/patterns/cream-paper.png');
-    }
-
-    .env-header {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--brown-light);
-    }
-    .env-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: 42px;
-      color: var(--gold-dark);
-      margin-top: 10px;
-    }
-
-    .wax-seal-wrapper {
-      position: relative;
-      margin: 25px 0;
-      animation: gentle-pulse 2s infinite ease-in-out;
-    }
-
-    @keyframes gentle-pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-
-    .wax-seal {
-      width: 82px;
-      height: 82px;
-      background: radial-gradient(circle, #8c1d28 0%, #580d15 100%);
+    .crest-ring {
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
-      border: 2px solid var(--gold);
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle, #1a3d30 0%, #0e241b 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 22px rgba(88, 13, 21, 0.5);
-      position: relative;
-      z-index: 10;
+      box-shadow: 0 0 0 6px rgba(198,161,91,0.18), 0 18px 40px rgba(0,0,0,0.6);
+      animation: crestPulse 2.4s infinite;
     }
 
-    .wax-seal::before {
-      content: "AA";
-      font-family: 'Cormorant Garamond', serif;
+    @keyframes crestPulse {
+      0%, 100% { box-shadow: 0 0 0 6px rgba(198,161,91,0.18), 0 18px 40px rgba(0,0,0,0.6); }
+      50% { box-shadow: 0 0 0 14px rgba(198,161,91,0.04), 0 18px 40px rgba(0,0,0,0.6); }
+    }
+
+    .crest-mono {
+      font-family: 'Cinzel', serif;
       font-size: 26px;
-      font-weight: 600;
-      color: #fce7b2;
-      letter-spacing: 1px;
+      letter-spacing: 3px;
+      color: var(--gold-light);
     }
 
-    .tassel {
-      width: 4px;
-      height: 38px;
-      background: #8c1d28;
-      position: absolute;
-      bottom: -32px;
-      left: calc(50% - 2px);
-      z-index: 8;
-    }
-
-    .tassel::after {
-      content: "";
-      position: absolute;
-      bottom: -10px;
-      left: -5px;
-      width: 14px;
-      height: 14px;
-      background: #c59b48;
-      border-radius: 50% 50% 0 0;
-    }
-
-    .env-tap-text {
+    .crest-label {
+      margin-top: 18px;
       font-family: 'Montserrat', sans-serif;
       font-size: 10px;
-      letter-spacing: 3px;
+      letter-spacing: 3.5px;
       text-transform: uppercase;
-      color: var(--brown);
-      margin-top: 36px;
+      color: var(--gold-light);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
     }
 
-    /* ============================================================
-       SEAMLESS STICKY ROYAL STAGE
-       ============================================================ */
-    .royal-stage {
-      position: relative;
-    }
-
-    .royal-bg-sticky {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      width: 100%;
-      background:
-        linear-gradient(180deg, rgba(28, 21, 16, 0.1) 0%, rgba(28, 21, 16, 0.25) 50%, rgba(28, 21, 16, 0.4) 100%),
-        url('input_c7ae2e_revised.jpg') center/cover no-repeat;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .royal-pages-content {
-      position: relative;
-      z-index: 2;
-      margin-top: -100vh;
-    }
-
-    .royal-page {
+    /* =========================================
+       APP CONTAINER
+       ========================================= */
+    .app {
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--ivory);
       min-height: 100vh;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Hero Section with Option 1 Jharokha Background */
+    .hero {
+      min-height: 100vh;
+      background: url('palace-bg.jpg') center/cover no-repeat var(--ivory);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      align-items: center;
-      padding: 60px 24px;
-      background: transparent;
-      position: relative;
-      scroll-snap-align: start;
-    }
-
-    .royal-stage::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 80px;
-      background: linear-gradient(to bottom, transparent, var(--bg-cream));
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    /* Scroll Reveal Transition */
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px) scale(0.96);
-      filter: blur(2px);
-      transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.9s ease;
-      will-change: opacity, transform, filter;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: blur(0);
-    }
-
-    /* Monogram Crest */
-    .monogram-crest {
-      width: 72px;
-      height: 72px;
-      border: 1.5px solid var(--gold);
-      border-radius: 50%;
-      display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 12px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      font-weight: 500;
-      color: var(--brown);
+      text-align: center;
+      padding: 110px 44px 96px;
       position: relative;
-      background: rgba(249, 242, 231, 0.55);
-    }
-
-    .monogram-crest::before {
-      content: "";
-      position: absolute;
-      inset: -4px;
-      border: 0.5px solid var(--gold-soft);
-      border-radius: 50%;
-    }
-    .hashtag {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-      margin-bottom: 24px;
     }
 
     .eyebrow {
       font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 2.8px;
+      font-size: 9.5px;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--brown-light);
-      margin-bottom: 8px;
-    }
-
-    .script-title {
-      font-family: 'Great Vibes', cursive;
-      font-size: 38px;
-      font-weight: 400;
-      color: var(--brown);
-      line-height: 1.15;
+      color: #8c6a2f;
       margin-bottom: 10px;
     }
 
-    .couple-name {
+    .hero-names {
       font-family: 'Great Vibes', cursive;
-      font-size: 48px;
-      color: var(--brown);
-      line-height: 1.1;
+      font-size: 52px;
+      line-height: 1.05;
+      color: var(--emerald);
       margin: 4px 0;
     }
 
-    .parents {
-      font-size: 14px;
-      font-style: italic;
-      color: var(--brown-light);
-      line-height: 1.4;
-      max-width: 320px;
-      margin: 0 auto 3px;
-    }
-
-    .amp {
-      font-family: 'Great Vibes', cursive;
-      font-size: 32px;
+    .hero-amp {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
       color: var(--gold);
       margin: 4px 0;
     }
 
-    .scroll-hint {
+    .hero-parents {
+      font-size: 14px;
+      font-style: italic;
+      color: var(--muted);
+      max-width: 260px;
+      margin: 2px auto 0;
+    }
+
+    .hero-tag {
+      margin-top: 18px;
+      padding: 6px 16px;
+      border-top: 1px solid rgba(198,161,91,0.6);
+      border-bottom: 1px solid rgba(198,161,91,0.6);
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: var(--emerald);
+    }
+
+    .scroll-down {
       position: absolute;
-      bottom: 25px;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: 24px;
       font-family: 'Montserrat', sans-serif;
       font-size: 9px;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: var(--brown-light);
-      animation: bounce 1.8s infinite;
+      color: var(--emerald);
     }
 
-    @keyframes bounce {
-      0%, 100% { transform: translate(-50%, 0); }
-      50% { transform: translate(-50%, 6px); }
-    }
-
-    /* Ornate Frame for Scratch to Reveal */
-    .scratch-frame {
-      position: relative;
-      width: 100%;
-      max-width: 336px;
-      margin: 22px auto 0;
-      padding: 12px;
-      border: 1.5px solid var(--gold);
-      border-radius: 18px;
-      background: rgba(249, 242, 231, 0.85);
-      box-shadow: 0 10px 28px rgba(74, 51, 33, 0.15);
-    }
-
-    .scratch-frame::before {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1px solid rgba(197, 155, 72, 0.6);
-      border-radius: 14px;
-      pointer-events: none;
-    }
-
-    .corner {
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      pointer-events: none;
-      color: var(--gold);
-    }
-    .corner.tl { top: -2px; left: -2px; }
-    .corner.tr { top: -2px; right: -2px; transform: scaleX(-1); }
-    .corner.bl { bottom: -2px; left: -2px; transform: scaleY(-1); }
-    .corner.br { bottom: -2px; right: -2px; transform: scale(-1, -1); }
-
-    .scratch-wrap {
-      position: relative;
-      width: 100%;
-      height: 180px;
-      border-radius: 12px;
-      border: 1.5px solid var(--gold);
-      background: rgba(249, 242, 231, 0.98);
-      overflow: hidden;
-    }
-
-    .scratch-content {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
-    .scratch-date {
-      font-size: 28px;
-      font-weight: 600;
-      color: var(--brown);
-      margin: 4px 0;
-    }
-
-    .scratch-time {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 1px;
-      color: var(--brown-light);
-    }
-
-    #scratchCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      cursor: grab;
-      touch-action: none;
-      transition: opacity 0.7s ease;
-    }
-
-    /* Floral Divider strip */
-    .line-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 14px auto 22px;
-      width: 150px;
-      color: var(--gold);
-      font-size: 12px;
-    }
-
-    .line-divider::before,
-    .line-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--gold-soft);
-    }
-
-    /* Sections */
+    /* Editorial Sections */
     section {
-      padding: 45px 24px;
+      padding: 52px 26px;
       text-align: center;
-      position: relative;
-      background: var(--bg-cream);
+      background: var(--ivory);
     }
 
-    section.alt {
-      background: var(--bg-sand);
-    }
-    /* Photo Slider */
-    .slider-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 350px;
-      margin: 20px auto 0;
+    section.emerald {
+      background: linear-gradient(180deg, #17352a 0%, #0e241b 100%);
+      color: var(--ivory);
     }
 
+    section.emerald .eyebrow { color: var(--gold-light); }
+
+    section.cream { background: var(--cream); }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 10px;
+    }
+
+    .emerald .section-title { color: #fdf6e7; }
+
+    .ornament {
+      width: 110px;
+      height: 1px;
+      background: var(--gold);
+      margin: 14px auto 26px;
+      position: relative;
+    }
+    .ornament::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--ivory);
+      color: var(--gold);
+      padding: 0 8px;
+      font-size: 10px;
+    }
+    .cream .ornament::after { background: var(--cream); }
+    .emerald .ornament::after { background: #143025; }
+
+    /* Save The Date Editorial Card */
+    .date-banner {
+      border: 1px solid var(--gold);
+      padding: 34px 20px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .date-big {
+      font-family: 'Cinzel', serif;
+      font-size: 32px;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      margin: 8px 0;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(198,161,91,0.3);
+    }
+    .c-num {
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+      color: #fdf6e7;
+    }
+    .c-lbl {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8.5px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+
+    /* Minimalist Photo Gallery (6 Photos) */
+    .gallery-frame {
+      position: relative;
+      max-width: 340px;
+      margin: 0 auto;
+      padding: 8px;
+      border: 1px solid var(--gold);
+      background: #fff;
+    }
     .slides {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 4/5;
       overflow: hidden;
-      border: 1px solid var(--gold-soft);
-      background: #dfd0bc;
-      border-radius: 6px;
+      background: var(--emerald);
     }
-
     .slide {
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.7s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 2px;
     }
-
     .slide.active { opacity: 1; }
     .slide img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -515,250 +355,307 @@
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
-
     .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      border: 1px solid var(--gold);
-      background: transparent;
+      width: 22px;
+      height: 3px;
+      border: none;
+      background: rgba(198,161,91,0.35);
       cursor: pointer;
+      transition: background 0.3s;
     }
+    .dot.active { background: var(--emerald); }
 
-    .dot.active { background: var(--brown); border-color: var(--brown); }
-
-    /* Countdown */
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 18px;
+    /* Clean Itinerary Cards */
+    .event-item {
+      text-align: left;
+      padding: 22px 20px;
+      border-left: 2.5px solid var(--gold);
+      background: rgba(255,255,255,0.65);
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(23,53,42,0.06);
     }
-
-    .count-num {
-      font-size: 36px;
-      font-weight: 500;
-      color: var(--brown);
-      line-height: 1.05;
-    }
-
-    .count-label {
+    .ev-date {
       font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: var(--brown-light);
-      margin-top: 6px;
-    }
-
-    /* Event Card */
-    .event-card {
-      background: transparent;
-      border: 1px solid var(--gold-soft);
-      outline: 1px solid rgba(197, 155, 72, 0.25);
-      outline-offset: -7px;
-      padding: 32px 22px;
-      margin-bottom: 22px;
-      border-radius: 4px;
-    }
-
-    .event-title {
-      font-size: 22px;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      font-weight: 500;
-      margin-bottom: 10px;
-      line-height: 1.25;
-    }
-
-    .event-meta {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--brown-light);
-      margin-bottom: 10px;
-    }
-
-    .event-venue {
-      font-style: italic;
-      font-size: 16px;
-      color: var(--brown-light);
-      margin-bottom: 18px;
-    }
-
-    .map-btn {
-      display: inline-block;
-      padding: 10px 24px;
-      border: 1px solid var(--gold);
-      color: var(--brown);
-      text-decoration: none;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
+      font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      transition: background 0.2s;
+      color: #8c6a2f;
+      margin-bottom: 4px;
     }
-    .map-btn:hover {
-      background: rgba(197, 155, 72, 0.1);
+    .ev-title {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      letter-spacing: 1.5px;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+    .ev-venue {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .ev-btn {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--emerald);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 3px;
     }
 
-    /* Swatches */
-    .swatches {
+    /* Dress Code */
+    .palette {
       display: flex;
       justify-content: center;
       gap: 24px;
-      margin-top: 24px;
+      margin-top: 22px;
     }
-
-    .swatch-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
     .swatch {
-      width: 54px;
-      height: 54px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      border: 2px solid var(--gold-soft);
-      box-shadow: 0 4px 12px rgba(74, 51, 33, 0.1);
+      border: 1.5px solid var(--gold);
+      margin: 0 auto 8px;
     }
-
-    .swatch-label {
+    .sw-name {
       font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: var(--brown-light);
+      color: var(--muted);
     }
 
-    /* Footer */
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
     footer {
-      padding: 50px 24px 70px;
+      padding: 50px 24px 66px;
+      background: var(--emerald-deep);
+      color: var(--ivory);
       text-align: center;
-      background: var(--bg-cream);
-    }
-
-    .footer-arch {
-      max-width: 340px;
-      margin: 0 auto;
-      padding: 40px 20px 30px;
-      border: 1px solid var(--gold-soft);
-      border-radius: 170px 170px 0 0;
-    }
-
-    .footer-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: 42px;
-      color: var(--brown);
-      margin-bottom: 8px;
     }
   </style>
 </head>
 <body class="locked">
 
-  <!-- Background Music -->
   <audio id="bgMusic" loop preload="auto">
     <source src="wedding-music.mp3" type="audio/mpeg" />
   </audio>
+  <button class="audio-btn" id="audioToggle" aria-label="Toggle Music">🔇</button>
 
-  <button class="audio-btn" id="audioToggle" title="Toggle Music" aria-label="Toggle Music">🔇</button>
-  <!-- Tap to Open Envelope -->
-  <div class="envelope-overlay" id="envelopeOverlay">
-    <div class="envelope" id="envelope">
-      <div class="env-border"></div>
-      <div class="env-art">
-        <div class="env-header">The Royal Invitation</div>
-        <div class="env-script">Atharv &amp; Ananya</div>
-        <div class="wax-seal-wrapper">
-          <div class="wax-seal"></div>
-          <div class="tassel"></div>
-        </div>
-        <div class="env-tap-text">Tap to Open</div>
-      </div>
-    </div>
+  <!-- ROYAL SPLIT CURTAIN OPENING -->
+  <div class="curtain-overlay" id="curtainOverlay">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
   </div>
 
+  <div class="crest-trigger" id="crestTrigger">
+    <div class="crest-ring">
+      <div class="crest-mono">A&amp;M</div>
+    </div>
+    <div class="crest-label">Tap to Enter</div>
+  </div>
+
+  <!-- MAIN INVITE -->
   <main class="app">
 
-    <!-- SEAMLESS STICKY ROYAL BACKGROUND STAGE -->
-    <div class="royal-stage">
-      <div class="royal-bg-sticky"></div>
-
-      <div class="royal-pages-content">
-        <!-- PAGE 1: HERO OVERLAY -->
-        <section class="royal-page" id="page1">
-          <div class="reveal visible" style="margin-top: 20px;">
-            <div class="monogram-crest">AA</div>
-            <div class="hashtag">#TalesOfAthAya</div>
-
-            <div class="eyebrow" style="margin-top: 10px;">We request the honour of your presence at the wedding of</div>
-
-            <div class="couple-name">Atharv</div>
-            <div class="eyebrow" style="font-size: 8px; margin-bottom: 2px;">Son of</div>
-            <div class="parents">Smt. Shalini &amp; Shri Yashwant Oberoi</div>
-
-            <div class="amp">&amp;</div>
-
-            <div class="couple-name">Ananya</div>
-            <div class="eyebrow" style="font-size: 8px; margin-bottom: 2px;">Daughter of</div>
-            <div class="parents">Smt. Smriti &amp; Shri Dushyant Ahuja</div>
-
-            <p style="font-size: 14px; font-style: italic; color: var(--brown-light); margin-top: 20px; max-width: 280px; margin-left: auto; margin-right: auto;">
-              "Two hearts, one royal journey beginning beneath the Udaipur skies."
-            </p>
-          </div>
-          <div class="scroll-hint">Scroll ↓</div>
-        </section>
-
-        <!-- PAGE 2: SCRATCH TO REVEAL DATE -->
-        <section class="royal-page" id="page2">
-          <div class="reveal" style="width:100%; margin-top: 20px;">
-            <div class="eyebrow">Save The Date</div>
-            <div class="script-title">Our forever begins</div>
-
-            <div class="scratch-frame">
-              <svg class="corner tl" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
-                <circle cx="9" cy="9" r="1.5" fill="currentColor"/>
-              </svg>
-              <svg class="corner tr" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
-                <circle cx="9" cy="9" r="1.5" fill="currentColor"/>
-              </svg>
-              <svg class="corner bl" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
-                <circle cx="9" cy="9" r="1.5" fill="currentColor"/>
-              </svg>
-              <svg class="corner br" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
-                <circle cx="9" cy="9" r="1.5" fill="currentColor"/>
-              </svg>
-
-              <div class="scratch-wrap">
-                <div class="scratch-content">
-                  <div class="eyebrow" style="margin-bottom:2px;">You're Invited!</div>
-                  <div class="scratch-date">February 21, 2027</div>
-                  <div class="scratch-time">Sunday • Baraat Welcome 07:00 PM</div>
-                </div>
-                <canvas id="scratchCanvas"></canvas>
-              </div>
-            </div>
-          </div>
-        </section>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="reveal visible">
+        <div class="eyebrow">With Divine Blessings</div>
+        <div class="hero-names">Aarav</div>
+        <div class="hero-parents">Son of Smt. Sunita &amp; Shri Rajesh Sharma</div>
+        <div class="hero-amp">&amp;</div>
+        <div class="hero-names">Meera</div>
+        <div class="hero-parents">Daughter of Smt. Kavita &amp; Shri Vikram Verma</div>
+        <div class="hero-tag">#AaravKiMeera</div>
       </div>
-    </div>
+      <div class="scroll-down">Scroll ↓</div>
+    </section>
 
-    <!-- STORY & PHOTO SLIDER -->
+    <!-- SAVE THE DATE & COUNTDOWN -->
+    <section class="emerald reveal">
+      <div class="date-banner">
+        <div class="eyebrow">Save The Date</div>
+        <div class="date-big">16 · 02 · 2027</div>
+        <div style="font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:2.5px; color:#d6c39c;">
+          UDAIPUR, RAJASTHAN
+        </div>
+
+        <div class="countdown">
+          <div><div class="c-num" id="days">00</div><div class="c-lbl">Days</div></div>
+          <div><div class="c-num" id="hours">00</div><div class="c-lbl">Hours</div></div>
+          <div><div class="c-num" id="minutes">00</div><div class="c-lbl">Minutes</div></div>
+          <div><div class="c-num" id="seconds">00</div><div class="c-lbl">Seconds</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTO GALLERY -->
     <section class="reveal">
-      <div class="eyebrow">Moments Of Us</div>
-      <div class="script-title">Our Love Story</div>
-      <div class="line-divider">◇</div>
+      <div class="eyebrow">Our Moments</div>
+      <div class="section-title">The Gallery</div>
+      <div class="ornament"></div>
 
-      <div class="slider-wrap">
+      <div class="gallery-frame">
         <div class="slides">
-          <div class="slide active"><img src="h
+          <div class="slide active"><img src="photo1.jpg" alt="1" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 1';" /></div>
+          <div class="slide"><img src="photo2.jpg" alt="2" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 2';" /></div>
+          <div class="slide"><img src="photo3.jpg" alt="3" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 3';" /></div>
+          <div class="slide"><img src="photo4.jpg" alt="4" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 4';" /></div>
+          <div class="slide"><img src="photo5.jpg" alt="5" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 5';" /></div>
+          <div class="slide"><img src="photo6.jpg" alt="6" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 6';" /></div>
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <!-- ITINERARY -->
+    <section class="cream reveal">
+      <div class="eyebrow">The Celebrations</div>
+      <div class="section-title">Itinerary</div>
+      <div class="ornament"></div>
+
+      <div class="event-item">
+        <div class="ev-date">14 Feb 2027 · 02:00 PM</div>
+        <div class="ev-title">Mehndi &amp; Hi-Tea</div>
+        <div class="ev-venue">Courtyard Lawns, Lakeview Heritage Palace</div>
+        <a class="ev-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location →</a>
+      </div>
+
+      <div class="event-item">
+        <div class="ev-date">15 Feb 2027 · 07:30 PM</div>
+        <div class="ev-title">Ring Ceremony &amp; Sangeet</div>
+        <div class="ev-venue">Grand Darbar Hall, Lakeview Heritage Palace</div>
+        <a class="ev-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location →</a>
+      </div>
+
+      <div class="event-item">
+        <div class="ev-date">16 Feb 2027 · 09:30 AM</div>
+        <div class="ev-title">Haldi Ceremony</div>
+        <div class="ev-venue">Sunset Terrace, Lakeview Heritage Palace</div>
+        <a class="ev-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location →</a>
+      </div>
+
+      <div class="event-item">
+        <div class="ev-date">16 Feb 2027 · 07:00 PM Onwards</div>
+        <div class="ev-title">Baraat, Pheras &amp; Dinner</div>
+        <div class="ev-venue">Lakeview Heritage Palace, Udaipur</div>
+        <a class="ev-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location →</a>
+      </div>
+    </section>
+
+    <!-- DRESS CODE -->
+    <section class="reveal">
+      <div class="eyebrow">Dress Code</div>
+      <div class="section-title">Royal Palette</div>
+      <div class="ornament"></div>
+      <p style="font-size:16px; color:var(--muted); max-width:300px; margin:0 auto;">
+        Shades of emerald green, ivory, and antique gold.
+      </p>
+      <div class="palette">
+        <div><div class="swatch" style="background:#17352a;"></div><div class="sw-name">Emerald</div></div>
+        <div><div class="swatch" style="background:#fbf6ec;"></div><div class="sw-name">Ivory</div></div>
+        <div><div class="swatch" style="background:#c6a15b;"></div><div class="sw-name">Gold</div></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div style="font-family:'Great Vibes',cursive; font-size:44px; color:var(--gold-light);">Aarav &amp; Meera</div>
+      <div style="font-family:'Montserrat',sans-serif; font-size:9.5px; letter-spacing:3px; text-transform:uppercase; color:#b8aa8d; margin-top:8px;">
+        #AaravKiMeera · dishya.co
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // 1. Royal Curtain Reveal & Music
+    const curtainOverlay = document.getElementById('curtainOverlay');
+    const crestTrigger = document.getElementById('crestTrigger');
+    const bgMusic = document.getElementById('bgMusic');
+    const audioToggle = document.getElementById('audioToggle');
+    let isPlaying = false;
+
+    function playMusic() {
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        audioToggle.textContent = '🔊';
+      }).catch(() => {
+        isPlaying = false;
+        audioToggle.textContent = '🔇';
+      });
+    }
+
+    crestTrigger.addEventListener('click', () => {
+      crestTrigger.classList.add('hide');
+      curtainOverlay.classList.add('open');
+      document.body.classList.remove('locked');
+      playMusic();
+    });
+
+    audioToggle.addEventListener('click', () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        audioToggle.textContent = '🔇';
+        isPlaying = false;
+      } else {
+        playMusic();
+      }
+    });
+
+    // 2. Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. Countdown
+    const targetDate = new Date('2027-02-16T19:00:00+05:30').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 4. Gallery Slider
+    const slides = document.querySelectorAll('.slide');
+    const dotsBox = document.getElementById('dots');
+    let idx = 0;
+    slides.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.className = 'dot' + (i === 0 ? ' active' : '');
+      b.addEventListener('click', () => go(i));
+      dotsBox.appendChild(b);
+    });
+    const dots = document.querySelectorAll('.dot');
+
+    function go(n) {
+      slides[idx].classList.remove('active');
+      dots[idx].classList.remove('active');
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add('active');
+      dots[idx].classList.add('active');
+    }
+    setInterval(() => go(idx + 1), 3800);
+  </script>
+</body>
+</html>
