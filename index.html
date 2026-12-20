@@ -525,3 +525,441 @@
       transition: opacity 0.6s ease;
       display: flex;
       align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+    .slide.active { opacity: 1; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; }
+
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: transparent;
+      cursor: pointer;
+    }
+    .dot.active { background: var(--emerald); border-color: var(--emerald); }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .count-num {
+      font-family: 'Cinzel', serif;
+      font-size: 32px;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+    .count-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #d6c39c;
+      margin-top: 6px;
+    }
+
+    /* Event Cards */
+    .event-card {
+      border: 1px solid rgba(198, 159, 89, 0.65);
+      outline: 1px solid rgba(198, 159, 89, 0.25);
+      outline-offset: -7px;
+      padding: 30px 20px;
+      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+    .event-title {
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
+      letter-spacing: 2px;
+      color: var(--emerald);
+      margin-bottom: 8px;
+    }
+    .event-meta {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+    .event-venue {
+      font-style: italic;
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .map-btn {
+      display: inline-block;
+      padding: 10px 22px;
+      border: 1px solid var(--emerald);
+      color: var(--emerald);
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Swatches */
+    .swatches { display: flex; justify-content: center; gap: 20px; margin-top: 20px; }
+    .swatch-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .swatch { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--gold); }
+    .swatch-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    footer {
+      padding: 46px 24px 66px;
+      text-align: center;
+      background: var(--emerald);
+      color: var(--bg-ivory);
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="wedding-music.mp3" type="audio/mpeg" />
+  </audio>
+  <button class="audio-btn" id="audioToggle" aria-label="Toggle Music">🔇</button>
+
+  <!-- 3D ROYAL ENVELOPE OPENING -->
+  <div class="envelope-screen" id="envScreen">
+    <div class="env-heading">You Are Cordially Invited</div>
+
+    <div class="env-scene" id="envScene">
+      <div class="env-box">
+        <div class="env-back"></div>
+
+        <div class="env-card">
+          <div class="card-eyebrow">Royal Wedding</div>
+          <div class="card-names">Aarav &amp; Meera</div>
+          <div class="card-date">16 Feb 2027 • Udaipur</div>
+        </div>
+
+        <div class="env-pocket"></div>
+        <div class="env-bottom"></div>
+
+        <svg class="env-gold-trim" viewBox="0 0 320 220" preserveAspectRatio="none">
+          <polyline points="0,220 160,99 320,220" fill="none" stroke="rgba(198,159,89,0.75)" stroke-width="1.5"/>
+          <polyline points="0,0 160,128 320,0" fill="none" stroke="rgba(198,159,89,0.45)" stroke-width="1"/>
+        </svg>
+
+        <div class="env-flap">
+          <div class="env-flap-shape"></div>
+        </div>
+
+        <div class="wax-seal">A&amp;M</div>
+      </div>
+    </div>
+
+    <div class="tap-hint">Tap wax seal to open</div>
+  </div>
+
+  <!-- MAIN FULL SCROLL INVITE -->
+  <main class="app">
+
+    <!-- HERO WITH OPTION 1 JHAROKHA FRAME -->
+    <section class="hero">
+      <div class="hero-inner reveal visible">
+        <div class="monogram">A&amp;M</div>
+        <div class="eyebrow">With Divine Blessings</div>
+        <p style="font-size:13.5px; font-style:italic; color:var(--text-muted); margin-bottom:10px;">
+          We invite you to celebrate the wedding of
+        </p>
+
+        <div class="couple-name">Aarav</div>
+        <div class="parents">Son of Smt. Sunita &amp; Shri Rajesh Sharma</div>
+
+        <div class="amp">&amp;</div>
+
+        <div class="couple-name">Meera</div>
+        <div class="parents">Daughter of Smt. Kavita &amp; Shri Vikram Verma</div>
+
+        <div class="hashtag">#AaravKiMeera</div>
+      </div>
+      <div class="scroll-cue">Scroll ↓</div>
+    </section>
+
+    <!-- SCRATCH TO REVEAL -->
+    <section class="alt reveal">
+      <div class="eyebrow">Save The Date</div>
+      <div class="script-title">Our forever begins</div>
+      <div class="divider">◆</div>
+
+      <div class="scratch-frame">
+        <div class="scratch-wrap">
+          <div class="scratch-content">
+            <div class="eyebrow" style="margin-bottom:2px;">You're Invited!</div>
+            <div class="scratch-date">16 February 2027</div>
+            <div style="font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:1.4px; color:var(--text-muted);">
+              TUESDAY • UDAIPUR, RAJASTHAN
+            </div>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE COUNTDOWN -->
+    <section class="emerald reveal">
+      <div class="eyebrow">Until The Royal Wedding</div>
+      <div class="script-title">Counting the moments</div>
+      <div class="divider">◆</div>
+
+      <div class="countdown">
+        <div><div class="count-num" id="days">00</div><div class="count-label">Days</div></div>
+        <div><div class="count-num" id="hours">00</div><div class="count-label">Hours</div></div>
+        <div><div class="count-num" id="minutes">00</div><div class="count-label">Minutes</div></div>
+        <div><div class="count-num" id="seconds">00</div><div class="count-label">Seconds</div></div>
+      </div>
+    </section>
+
+    <!-- 6-PHOTO SLIDER -->
+    <section class="reveal">
+      <div class="eyebrow">Our Moments</div>
+      <div class="script-title">Two hearts, one story</div>
+      <div class="divider">◆</div>
+
+      <div class="slider-wrap">
+        <div class="slides">
+          <div class="slide active"><img src="photo1.jpg" alt="Photo 1" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 1 (photo1.jpg)';" /></div>
+          <div class="slide"><img src="photo2.jpg" alt="Photo 2" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 2 (photo2.jpg)';" /></div>
+          <div class="slide"><img src="photo3.jpg" alt="Photo 3" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 3 (photo3.jpg)';" /></div>
+          <div class="slide"><img src="photo4.jpg" alt="Photo 4" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 4 (photo4.jpg)';" /></div>
+          <div class="slide"><img src="photo5.jpg" alt="Photo 5" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 5 (photo5.jpg)';" /></div>
+          <div class="slide"><img src="photo6.jpg" alt="Photo 6" onerror="this.style.display='none'; this.parentElement.textContent='PHOTO 6 (photo6.jpg)';" /></div>
+        </div>
+        <div class="dots" id="dotsContainer"></div>
+      </div>
+    </section>
+
+    <!-- EVENTS / ITINERARY -->
+    <section class="alt reveal">
+      <div class="eyebrow">The Celebrations</div>
+      <div class="script-title">Wedding itinerary</div>
+      <div class="divider">◆</div>
+
+      <div class="event-card">
+        <div class="event-title">Mehndi &amp; Poolside Hi-Tea</div>
+        <div class="event-meta">14 Feb 2027 • 02:00 PM</div>
+        <div class="event-venue">Courtyard Lawns, Lakeview Heritage Palace</div>
+        <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location</a>
+      </div>
+
+      <div class="event-card">
+        <div class="event-title">Ring Ceremony &amp; Sangeet</div>
+        <div class="event-meta">15 Feb 2027 • 07:30 PM</div>
+        <div class="event-venue">Grand Darbar Hall, Lakeview Heritage Palace</div>
+        <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location</a>
+      </div>
+
+      <div class="event-card">
+        <div class="event-title">Haldi Ceremony</div>
+        <div class="event-meta">16 Feb 2027 • 09:30 AM</div>
+        <div class="event-venue">Sunset Terrace, Lakeview Heritage Palace</div>
+        <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location</a>
+      </div>
+
+      <div class="event-card">
+        <div class="event-title">Baraat, Pheras &amp; Dinner</div>
+        <div class="event-meta">16 Feb 2027 • 07:00 PM Onwards</div>
+        <div class="event-venue">Lakeview Heritage Palace, Udaipur</div>
+        <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Udaipur+Rajasthan">View Location</a>
+      </div>
+    </section>
+
+    <!-- DRESS CODE -->
+    <section class="reveal">
+      <div class="eyebrow">Dress Code</div>
+      <div class="script-title">Royal Palette</div>
+      <p style="font-size:16px; color:var(--text-muted); max-width:320px; margin:0 auto;">
+        We would love to see you in shades of emerald green, ivory, and gold.
+      </p>
+      <div class="swatches">
+        <div class="swatch-item">
+          <div class="swatch" style="background:#17352a;"></div>
+          <span class="swatch-label">Emerald</span>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch" style="background:#f9f3e7;"></div>
+          <span class="swatch-label">Ivory</span>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch" style="background:#c69f59;"></div>
+          <span class="swatch-label">Gold</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div style="font-family:'Great Vibes',cursive; font-size:44px; color:var(--gold-light);">Aarav &amp; Meera</div>
+      <div style="font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:#d6c39c; margin-top:8px;">
+        16 February 2027 • Udaipur
+      </div>
+      <div style="font-family:'Montserrat',sans-serif; font-size:9px; letter-spacing:2px; color:#a89a7e; margin-top:20px;">
+        #AaravKiMeera • Sample by dishya.co
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // 1. 3D Envelope Open + Music
+    const envScreen = document.getElementById('envScreen');
+    const envScene = document.getElementById('envScene');
+    const bgMusic = document.getElementById('bgMusic');
+    const audioToggle = document.getElementById('audioToggle');
+    let isPlaying = false;
+    let opened = false;
+
+    function playMusic() {
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        audioToggle.textContent = '🔊';
+      }).catch(() => {
+        isPlaying = false;
+        audioToggle.textContent = '🔇';
+      });
+    }
+
+    envScene.addEventListener('click', () => {
+      if (opened) return;
+      opened = true;
+      envScene.classList.add('open');
+      playMusic();
+      setTimeout(() => {
+        envScreen.classList.add('hidden');
+        document.body.classList.remove('locked');
+      }, 1550);
+    });
+
+    audioToggle.addEventListener('click', () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        audioToggle.textContent = '🔇';
+        isPlaying = false;
+      } else {
+        playMusic();
+      }
+    });
+
+    // 2. Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. Countdown Timer
+    const targetDate = new Date('2027-02-16T19:00:00+05:30').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 4. Scratch Card
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    let revealed = false;
+
+    function initScratch() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      const g = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      g.addColorStop(0, '#c69f59');
+      g.addColorStop(0.5, '#f1dfb6');
+      g.addColorStop(1, '#936d2d');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#17352a';
+      ctx.font = '600 12px Montserrat, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SCRATCH TO REVEAL DATE', canvas.width / 2, canvas.height / 2 + 4);
+    }
+    initScratch();
+
+    function checkReveal() {
+      if (revealed) return;
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let cleared = 0;
+      const total = data.length / 4;
+      for (let i = 3; i < data.length; i += 40) {
+        if (data[i] < 128) cleared++;
+      }
+      if (cleared / (total / 10) > 0.35) {
+        revealed = true;
+        canvas.style.opacity = '0';
+        setTimeout(() => canvas.style.display = 'none', 700);
+      }
+    }
+
+    let scratching = false;
+    function scratch(e) {
+      if (!scratching || revealed) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 26, 0, Math.PI * 2);
+      ctx.fill();
+      checkReveal();
+    }
+    canvas.addEventListener('mousedown', () => scratching = true);
+    window.addEventListener('mouseup', () => scratching = false);
+    canvas.addEventListener('mousemove', scratch);
+    canvas.addEventListener('touchstart', (e) => { scratching = true; scratch(e); }, { passive: true });
+    window.addEventListener('touchend', () => scratching = false);
+    canvas.addEventListener('touchmove', scratch, { passive: true });
+
+    // 5. Photo Slider
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dotsContainer');
+    let current = 0;
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (idx === 0 ? ' active' : '');
+      dot.addEventListener('click', () => goTo(idx));
+      dotsContainer.appendChild(dot);
+    });
+    const dots = document.querySelectorAll('.dot');
+
+    function goTo(index) {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+    setInterval(() => goTo(current + 1), 4000);
+  </script>
+</body>
+</html>
