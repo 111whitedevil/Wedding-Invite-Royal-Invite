@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Devashish &amp; Gauri | Royal Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,21 +21,17 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-    }
 
-    body {
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
       background: var(--bg-dark);
       font-family: 'Cormorant Garamond', serif;
       color: var(--ivory);
-      line-height: 1.45;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
+      line-height: 1.4;
+      overscroll-behavior: none;
     }
-
-    body.locked { overflow: hidden; height: 100dvh; }
 
     /* Audio Button */
     .audio-btn {
@@ -47,7 +43,7 @@
       height: 36px;
       border-radius: 50%;
       border: 1px solid var(--gold);
-      background: rgba(31, 6, 11, 0.85);
+      background: rgba(31, 6, 11, 0.88);
       color: var(--gold-bright);
       display: flex;
       align-items: center;
@@ -138,63 +134,111 @@
     }
 
     /* =========================================
-       APP CONTAINER
+       FULL-SCREEN APP DECK (1 SWIPE = 1 FULL PAGE)
        ========================================= */
     .app {
       max-width: 440px;
+      width: 100%;
+      height: 100dvh;
       margin: 0 auto;
-      min-height: 100dvh;
-      background: linear-gradient(180deg, #2c0910 0%, #3b0d17 45%, #24070d 100%);
-      box-shadow: 0 0 70px rgba(0,0,0,0.75);
       position: relative;
-      overflow-x: hidden;
+      overflow: hidden;
+      background: linear-gradient(180deg, #2c0910 0%, #3b0d17 50%, #24070d 100%);
+      box-shadow: 0 0 70px rgba(0,0,0,0.75);
       border-left: 1px solid rgba(210,174,124,0.14);
       border-right: 1px solid rgba(210,174,124,0.14);
     }
 
-    /* =========================================
-       PAGE 1: HERO (place-bg.png — clean subtle edge fade)
-       ========================================= */
-    #page1 {
-      min-height: 100dvh;
+    .deck {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .page {
+      width: 100%;
+      height: 100dvh;
+      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      background: url('place-bg.png') center/cover no-repeat var(--burgundy-deep);
-      padding: 145px 72px 96px;
-      position: relative;
+      padding: 24px 20px 56px;
       overflow: hidden;
+      background: linear-gradient(180deg, #2c0910 0%, #3b0d17 50%, #24070d 100%);
     }
 
-    #page1::after {
-      content: "";
+    /* Page Indicator Dots (Right Side) */
+    .page-dots {
+      position: fixed;
+      right: calc(50% - 210px);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 940;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (max-width: 460px) { .page-dots { right: 8px; } }
+    .p-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(210, 174, 124, 0.3);
+      border: 1px solid rgba(210, 174, 124, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .p-dot.active {
+      background: var(--gold-bright);
+      height: 18px;
+      border-radius: 4px;
+    }
+
+    /* Swipe Navigation Bar at Bottom of Each Page */
+    .nav-hint {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 75px;
-      background: linear-gradient(to bottom, rgba(44,9,16,0) 0%, #2c0910 100%);
-      pointer-events: none;
-      z-index: 1;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      opacity: 0.88;
+      cursor: pointer;
+      animation: bounce 1.8s infinite;
+      white-space: nowrap;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 4px); }
     }
 
-    #page1 .hero-content {
-      position: relative;
-      z-index: 2;
+    /* =========================================
+       PAGE 1: HERO (place-bg.png)
+       ========================================= */
+    #page1 {
+      background: url('place-bg.png') center/cover no-repeat var(--burgundy-deep);
+      padding: 135px 72px 80px;
     }
 
     .hero-eyebrow {
       font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
-      letter-spacing: 2.4px;
+      font-size: 8px;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
       color: #6b3b24;
       margin-bottom: 4px;
       font-weight: 600;
     }
-
     .hero-names {
       font-family: 'Great Vibes', cursive;
       font-size: 46px;
@@ -202,95 +246,58 @@
       color: #4b121e;
       margin: 2px 0;
     }
-
     .hero-amp {
       font-family: 'Cinzel', serif;
       font-size: 16px;
       color: #a67c3c;
       margin: 4px 0;
     }
-
     .hero-parents {
-      font-size: 12px;
+      font-size: 11.5px;
       font-style: italic;
       color: #5a383e;
-      max-width: 255px;
+      max-width: 245px;
       margin: 2px auto 0;
       font-weight: 500;
-      line-height: 1.35;
+      line-height: 1.32;
     }
-
     .hero-tag {
       display: inline-block;
-      margin-top: 14px;
-      padding: 5px 14px;
+      margin-top: 12px;
+      padding: 4px 12px;
       border-top: 1px solid rgba(166,124,60,0.65);
       border-bottom: 1px solid rgba(166,124,60,0.65);
       font-family: 'Cinzel', serif;
-      font-size: 9.5px;
+      font-size: 9px;
       letter-spacing: 2px;
       color: #4b121e;
       font-weight: 600;
     }
 
-    #page1 .scroll-hint {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
-      font-weight: 500;
-      letter-spacing: 2.8px;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
-      cursor: pointer;
-      animation: bounce 1.8s infinite;
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translate(-50%, 0); }
-      50% { transform: translate(-50%, 6px); }
-    }
-
-    /* =========================================
-       SHARED SECTION STYLES (ROYAL DARK GOLD)
-       ========================================= */
-    .royal-section {
-      padding: 38px 20px;
-      text-align: center;
-      position: relative;
-      width: 100%;
-    }
-
+    /* Typography Helpers */
     .eyebrow {
       font-family: 'Montserrat', sans-serif;
       font-size: 8.5px;
-      letter-spacing: 2.6px;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
-
     .section-title {
       font-family: 'Cinzel', serif;
       font-size: 20px;
-      letter-spacing: 2.6px;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
       color: var(--gold-bright);
-      margin-bottom: 2px;
       font-weight: 500;
     }
-
     .gold-divider {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin: 8px auto 18px;
-      width: 150px;
+      margin: 8px auto 16px;
+      width: 145px;
       color: var(--gold);
       font-size: 10px;
     }
@@ -305,27 +312,16 @@
       background: linear-gradient(to left, transparent, var(--gold));
     }
 
-    .reveal {
-      opacity: 0.94;
-      transform: translateY(12px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* =========================================
-       HEART SHAPE + LAVENDER REVEAL + SCRATCH
+       PAGE 2: HEART SHAPE (IVORY) + SCRATCH + COUNTDOWN
        ========================================= */
     .heart-stage {
       position: relative;
       width: 260px;
       height: 238px;
-      margin: 8px auto 18px;
+      margin: 10px auto 14px;
       filter: drop-shadow(0 12px 26px rgba(0,0,0,0.55));
     }
-
     .heart-svg-bg {
       position: absolute;
       inset: 0;
@@ -333,48 +329,43 @@
       height: 100%;
       pointer-events: none;
     }
-
     .heart-clip {
       position: absolute;
       inset: 0;
       clip-path: path('M130,224 C130,224 14,152 14,76 C14,34 46,8 82,8 C106,8 122,22 130,38 C138,22 154,8 178,8 C214,8 246,34 246,76 C246,152 130,224 130,224 Z');
-      background: linear-gradient(145deg, #efe8fa 0%, #d4c2ee 55%, #b89fd9 100%);
+      background: linear-gradient(145deg, #fffdf8 0%, #f7eee0 55%, #eadbc5 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 30px 36px;
+      padding: 20px 28px 34px;
     }
-
     .heart-date-label {
       font-family: 'Montserrat', sans-serif;
       font-size: 8px;
       font-weight: 600;
       letter-spacing: 2.2px;
       text-transform: uppercase;
-      color: #5b2e6f;
+      color: #8c5a32;
       margin-bottom: 4px;
     }
-
     .heart-date-big {
       font-family: 'Cinzel', serif;
       font-size: 24px;
       letter-spacing: 2px;
-      color: #2c0910;
+      color: #3a0d16;
       font-weight: 700;
       line-height: 1.2;
     }
-
     .heart-date-loc {
       font-family: 'Montserrat', sans-serif;
       font-size: 7.5px;
       font-weight: 600;
       letter-spacing: 1.6px;
       text-transform: uppercase;
-      color: #48111c;
+      color: #5c1624;
       margin-top: 6px;
     }
-
     #heartScratchCanvas {
       position: absolute;
       inset: 0;
@@ -382,23 +373,22 @@
       height: 100%;
       cursor: grab;
       touch-action: none;
-      transition: opacity 0.55s ease;
+      transition: opacity 0.5s ease;
     }
-
     .scratch-hint {
       font-family: 'Montserrat', sans-serif;
       font-size: 8px;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--gold);
-      opacity: 0.82;
-      margin-bottom: 16px;
+      opacity: 0.85;
+      margin-bottom: 18px;
     }
-
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
+      width: 100%;
       max-width: 310px;
       margin: 0 auto;
       padding: 14px 10px;
@@ -423,7 +413,7 @@
     }
 
     /* =========================================
-       GALLERY SLIDER (LUXURY GOLD FRAME)
+       PAGE 3: GALLERY SLIDER
        ========================================= */
     .gallery-frame {
       width: 100%;
@@ -477,14 +467,14 @@
     .dot.active { background: var(--gold-bright); width: 24px; }
 
     /* =========================================
-       ROYAL ITINERARY (Compact Day-Wise Grid)
+       PAGE 4: ITINERARY (Fits cleanly inside 1 screen)
        ========================================= */
     .timeline {
       position: relative;
       text-align: left;
-      padding-left: 18px;
+      padding-left: 16px;
       width: 100%;
-      max-width: 360px;
+      max-width: 355px;
       margin: 0 auto;
     }
     .timeline::before {
@@ -496,57 +486,55 @@
       width: 1px;
       background: linear-gradient(to bottom, transparent, var(--gold), var(--gold), transparent);
     }
-
     .event-card {
       position: relative;
       width: 100%;
       background: linear-gradient(145deg, rgba(72,17,28,0.72) 0%, rgba(40,8,14,0.92) 100%);
       border: 1px solid var(--gold-soft);
       border-radius: 6px;
-      padding: 10px 12px;
-      margin-bottom: 9px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
       box-shadow: 0 4px 14px rgba(0,0,0,0.32);
     }
     .event-card:last-child { margin-bottom: 0; }
     .event-card::before {
       content: "";
       position: absolute;
-      left: -18px;
-      top: 16px;
+      left: -16px;
+      top: 14px;
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--gold-bright);
-      box-shadow: 0 0 0 2.5px var(--burgundy-deep), 0 0 6px var(--gold);
+      box-shadow: 0 0 0 2px var(--burgundy-deep), 0 0 6px var(--gold);
     }
-
     .ev-date {
       font-family: 'Montserrat', sans-serif;
-      font-size: 7.5px;
+      font-size: 7.2px;
       letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
     .ev-title {
       font-family: 'Cinzel', serif;
-      font-size: 13px;
+      font-size: 12.5px;
       letter-spacing: 0.6px;
       color: var(--ivory);
-      margin-bottom: 2px;
-      line-height: 1.25;
+      margin-bottom: 1px;
+      line-height: 1.2;
     }
     .ev-venue {
-      font-size: 12.5px;
+      font-size: 12px;
       font-style: italic;
-      color: rgba(248, 239, 226, 0.82);
-      line-height: 1.35;
+      color: rgba(248, 239, 226, 0.84);
+      line-height: 1.3;
     }
     .ev-btn {
       display: inline-block;
-      margin-top: 6px;
+      margin-top: 5px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 7.5px;
+      font-size: 7.2px;
       letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--gold-bright);
@@ -557,81 +545,78 @@
     }
 
     /* =========================================
-       FAMILY DETAILS & BAAL MANUHAR
+       PAGE 5: FAMILY + FOOTER ARCH (Fits in 1 screen)
        ========================================= */
     .family-card {
       background: linear-gradient(160deg, rgba(72,17,28,0.65) 0%, rgba(36,7,13,0.9) 100%);
       border: 1px solid var(--gold-soft);
       border-radius: 6px;
-      padding: 18px 16px;
-      max-width: 340px;
-      margin: 0 auto 14px;
+      padding: 12px 14px;
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto 12px;
       text-align: center;
     }
     .fam-heading {
       font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
+      font-size: 7.5px;
       font-weight: 600;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 5px;
-    }
-    .fam-sub {
-      font-size: 12px;
-      font-style: italic;
-      color: var(--gold-bright);
       margin-bottom: 2px;
     }
+    .fam-sub {
+      font-size: 10.5px;
+      font-style: italic;
+      color: var(--gold-bright);
+      margin-bottom: 1px;
+    }
     .fam-names {
-      font-size: 14px;
+      font-size: 11.5px;
       color: var(--ivory);
-      line-height: 1.45;
-      margin-bottom: 12px;
+      line-height: 1.32;
+      margin-bottom: 8px;
     }
     .fam-names:last-child { margin-bottom: 0; }
 
-    /* =========================================
-       FOOTER ARCH
-       ========================================= */
-    footer {
-      padding: 12px 24px 60px;
-      text-align: center;
-    }
     .footer-arch {
-      max-width: 315px;
+      width: 100%;
+      max-width: 280px;
       margin: 0 auto;
-      padding: 54px 22px 32px;
+      padding: 18px 16px 14px;
       border: 1px solid var(--gold);
       outline: 1px solid var(--gold-line);
-      outline-offset: -7px;
-      border-radius: 170px 170px 6px 6px;
+      outline-offset: -5px;
+      border-radius: 140px 140px 6px 6px;
       background: linear-gradient(180deg, rgba(72,17,28,0.6) 0%, rgba(31,6,11,0.9) 100%);
-      box-shadow: 0 14px 34px rgba(0,0,0,0.45);
     }
     .footer-names {
       font-family: 'Great Vibes', cursive;
-      font-size: 32px;
-      line-height: 1.25;
+      font-size: 26px;
+      line-height: 1.15;
       color: var(--gold-bright);
-      margin-bottom: 8px;
+      margin-bottom: 2px;
     }
     .footer-meta {
       font-family: 'Montserrat', sans-serif;
-      font-size: 7.5px;
-      letter-spacing: 2px;
+      font-size: 7px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--ivory);
       opacity: 0.82;
     }
   </style>
 </head>
-<body class="locked">
+<body>
 
   <audio id="bgMusic" loop preload="auto">
     <source src="wedding-music.mp3" type="audio/mpeg" />
   </audio>
   <button class="audio-btn" id="audioToggle" aria-label="Toggle Music">🔇</button>
+
+  <!-- Right Side Page Dots -->
+  <div class="page-dots" id="pageDots"></div>
 
   <!-- ROYAL SPLIT CURTAIN OPENING -->
   <div class="curtain-overlay" id="curtainOverlay">
@@ -646,31 +631,31 @@
     <div class="crest-label">Tap to Enter</div>
   </div>
 
-  <main class="app">
+  <main class="app" id="app">
+    <div class="deck" id="deck">
 
-    <!-- PAGE 1: HERO -->
-    <section id="page1">
-      <div class="hero-content">
-        <div class="hero-eyebrow">|| Shri Ganeshaya Namah ||</div>
-        <div class="hero-names">Devashish</div>
-        <div class="hero-parents">
-          Grandson of Late Dhapubai &amp; Late Shri Narayansingh Raghuvanshi<br />
-          Son of Sau. Urmila &amp; Shri Ghanshyamsingh Raghuvanshi (Sonera wale)
+      <!-- PAGE 1: HERO -->
+      <section class="page" id="page1">
+        <div>
+          <div class="hero-eyebrow">|| Shri Ganeshaya Namah ||</div>
+          <div class="hero-names">Devashish</div>
+          <div class="hero-parents">
+            Grandson of Late Dhapubai &amp; Late Shri Narayansingh Raghuvanshi<br />
+            Son of Sau. Urmila &amp; Shri Ghanshyamsingh Raghuvanshi (Sonera wale)
+          </div>
+          <div class="hero-amp">&amp;</div>
+          <div class="hero-names">Gauri</div>
+          <div class="hero-parents">
+            Granddaughter of Smt. Ramkali &amp; Late Shri Amarsinghji Raghuvanshi<br />
+            Daughter of Sau. Mamta &amp; Shri Dharmendrasingh Raghuvanshi (Khamkheda, Aron)
+          </div>
+          <div class="hero-tag">#DevashishKiGauri</div>
         </div>
-        <div class="hero-amp">&amp;</div>
-        <div class="hero-names">Gauri</div>
-        <div class="hero-parents">
-          Granddaughter of Smt. Ramkali &amp; Late Shri Amarsinghji Raghuvanshi<br />
-          Daughter of Sau. Mamta &amp; Shri Dharmendrasingh Raghuvanshi (Khamkheda, Aron)
-        </div>
-        <div class="hero-tag">#DevashishKiGauri</div>
-      </div>
-      <div class="scroll-hint" onclick="document.getElementById('page2').scrollIntoView({behavior:'smooth'})">Scroll ↓</div>
-    </section>
+        <div class="nav-hint" onclick="goToPage(1)">Swipe Up ↓</div>
+      </section>
 
-    <!-- HEART SHAPE SCRATCH TO REVEAL + COUNTDOWN -->
-    <section class="royal-section" id="page2">
-      <div class="reveal">
+      <!-- PAGE 2: HEART SCRATCH (IVORY) + COUNTDOWN -->
+      <section class="page" id="page2">
         <div class="eyebrow">A Date to Hold Close</div>
         <div class="section-title">Save The Date</div>
 
@@ -694,12 +679,11 @@
           <div><div class="c-num" id="minutes">00</div><div class="c-lbl">Min</div></div>
           <div><div class="c-num" id="seconds">00</div><div class="c-lbl">Sec</div></div>
         </div>
-      </div>
-    </section>
+        <div class="nav-hint" onclick="goToPage(2)">Swipe Up ↓</div>
+      </section>
 
-    <!-- PHOTO GALLERY -->
-    <section class="royal-section" id="page3">
-      <div class="reveal">
+      <!-- PAGE 3: PHOTO GALLERY -->
+      <section class="page" id="page3">
         <div class="eyebrow">Our Moments</div>
         <div class="section-title">The Gallery</div>
         <div class="gold-divider">◆</div>
@@ -715,12 +699,11 @@
           </div>
         </div>
         <div class="dots" id="dots"></div>
-      </div>
-    </section>
+        <div class="nav-hint" onclick="goToPage(3)">Swipe Up ↓</div>
+      </section>
 
-    <!-- ITINERARY (All 8 events grouped by day) -->
-    <section class="royal-section" id="page4">
-      <div class="reveal">
+      <!-- PAGE 4: ITINERARY -->
+      <section class="page" id="page4">
         <div class="eyebrow">Manglik Kshanikayein</div>
         <div class="section-title">Itinerary</div>
         <div class="gold-divider">◆</div>
@@ -745,8 +728,7 @@
             <div class="ev-date">Monday, 25 Jan 2027</div>
             <div class="ev-title">Mandap, Haldi &amp; Sangeet</div>
             <div class="ev-venue">
-              09:00 AM – Mandap<br />
-              03:00 PM – Haldi<br />
+              09:00 AM – Mandap • 03:00 PM – Haldi<br />
               06:00 PM – Sangeet
             </div>
           </div>
@@ -762,69 +744,51 @@
             <a class="ev-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nakhrali+Dhani+Rau+Indore+MP">View Location →</a>
           </div>
         </div>
-      </div>
-    </section>
+        <div class="nav-hint" onclick="goToPage(4)">Swipe Up ↓</div>
+      </section>
 
-    <!-- FAMILY DETAILS -->
-    <section class="royal-section" id="page5" style="padding-bottom: 18px;">
-      <div class="reveal">
+      <!-- PAGE 5: FAMILY + FOOTER ARCH -->
+      <section class="page" id="page5">
         <div class="eyebrow">With Best Compliments From</div>
-        <div class="section-title">Our Loving Family</div>
-        <div class="gold-divider">◆</div>
+        <div class="section-title" style="font-size:18px;">Our Loving Family</div>
+        <div class="gold-divider" style="margin:6px auto 10px;">◆</div>
 
         <div class="family-card">
           <div class="fam-heading">Vineet</div>
-          <div class="fam-sub">(Tauji – Taiji)</div>
           <div class="fam-names">
-            Sau. Shanti – Yashwantsingh Raghuvanshi<br />
-            Sau. Lata – Premsingh Raghuvanshi<br />
-            Sau. Urmila – Ghanshyamsingh Raghuvanshi<br />
-            Sanjay Raghuvanshi • Rajkumar Raghuvanshi
+            Sau. Shanti–Yashwantsingh • Sau. Lata–Premsingh<br />
+            Sau. Urmila–Ghanshyamsingh • Sanjay • Rajkumar Raghuvanshi
           </div>
 
           <div class="fam-heading">Swagatatur</div>
-          <div class="fam-sub">(Fufaji – Buaji)</div>
-          <div class="fam-names">Smt. Rukmani – Late Shri Santoshsingh Raghuvanshi</div>
-          <div class="fam-sub">(Didi – Jijaji)</div>
           <div class="fam-names">
-            Sau. Shraddha – Nitin Raghuvanshi<br />
-            Sau. Shweta – Satish Raghuvanshi<br />
-            Sau. Ruchi – Prakash Raghuvanshi<br />
-            Sau. Monika – Daulat Raghuvanshi
+            Smt. Rukmani–Late Shri Santoshsingh Raghuvanshi<br />
+            Sau. Shraddha–Nitin • Sau. Shweta–Satish<br />
+            Sau. Ruchi–Prakash • Sau. Monika–Daulat Raghuvanshi
           </div>
 
-          <div class="fam-heading">Nanihal Paksh</div>
-          <div class="fam-sub">(Mamiji &amp; Mamaji)</div>
+          <div class="fam-heading">Nanihal Paksh &amp; Darshanabhilashi</div>
           <div class="fam-names">
-            Smt. Kirti Raghuvanshi • Smt. Rama Raghuvanshi<br />
-            Sau. Anusuiya – Rakesh Raghuvanshi
-          </div>
-
-          <div class="fam-heading">Darshanabhilashi</div>
-          <div class="fam-sub">(Bhaiya – Bhabhi)</div>
-          <div class="fam-names">
-            Sau. Minakshi – Shekhar • Sau. Seema – Mitesh<br />
+            Smt. Kirti • Smt. Rama • Sau. Anusuiya–Rakesh Raghuvanshi<br />
+            Sau. Minakshi–Shekhar • Sau. Seema–Mitesh<br />
             Meet, Jinisha, Yashasvi, Prasad
           </div>
 
           <div class="fam-heading">Baal Manuhar</div>
-          <div class="fam-names" style="font-style:italic; font-size:13px;">
-            “Haldi hai, chandan hai, rishton ka bandhan hai,<br />
-            Hamare mama/chacha ki shaadi mein aapka abhinandan hai.”<br />
+          <div class="fam-names" style="font-style:italic; font-size:11px;">
+            “Hamare mama/chacha ki shaadi mein aapka abhinandan hai.”<br />
             <strong style="color:var(--gold-bright); font-style:normal;">Aakarsh, Veera, Vanya, Agrim, Trishika</strong>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- FOOTER ARCH -->
-    <footer>
-      <div class="footer-arch">
-        <div class="footer-names">Devashish &amp; Gauri</div>
-        <div class="footer-meta">26 Jan 2027 · Nakhrali Dhani, Rau</div>
-      </div>
-    </footer>
+        <div class="footer-arch">
+          <div class="footer-names">Devashish &amp; Gauri</div>
+          <div class="footer-meta">26 Jan 2027 · Nakhrali Dhani, Rau</div>
+        </div>
+        <div class="nav-hint" onclick="goToPage(0)">Back to Top ↑</div>
+      </section>
 
+    </div>
   </main>
 
   <script>
@@ -833,6 +797,7 @@
     const bgMusic = document.getElementById('bgMusic');
     const audioToggle = document.getElementById('audioToggle');
     let isPlaying = false;
+    let inviteOpened = false;
 
     function playMusic() {
       bgMusic.play().then(() => {
@@ -845,9 +810,9 @@
     }
 
     crestTrigger.addEventListener('click', () => {
+      inviteOpened = true;
       crestTrigger.classList.add('hide');
       curtainOverlay.classList.add('open');
-      document.body.classList.remove('locked');
       playMusic();
     });
 
@@ -861,15 +826,67 @@
       }
     });
 
-    const revealItems = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.06 });
-    revealItems.forEach(el => observer.observe(el));
+    // =========================================
+    // FULL-SCREEN SWIPE DECK CONTROLLER
+    // =========================================
+    const deck = document.getElementById('deck');
+    const pages = document.querySelectorAll('.page');
+    const pageDotsBox = document.getElementById('pageDots');
+    let currentPage = 0;
+    let isAnimating = false;
+    let isScratchingNow = false;
 
-    // Heart Scratch to Reveal — auto-reveals quickly on a light scratch (8%)
+    pages.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'p-dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => goToPage(i));
+      pageDotsBox.appendChild(d);
+    });
+    const pDots = document.querySelectorAll('.p-dot');
+
+    function goToPage(index) {
+      if (index < 0 || index >= pages.length || isAnimating) return;
+      isAnimating = true;
+      currentPage = index;
+      deck.style.transform = `translateY(-${currentPage * 100}dvh)`;
+      pDots.forEach((d, i) => d.classList.toggle('active', i === currentPage));
+      setTimeout(() => { isAnimating = false; }, 620);
+    }
+
+    // Touch Swipe (1 light swipe = next/prev full page)
+    let touchStartY = 0;
+    const appEl = document.getElementById('app');
+
+    appEl.addEventListener('touchstart', (e) => {
+      if (!inviteOpened || isScratchingNow) return;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    appEl.addEventListener('touchend', (e) => {
+      if (!inviteOpened || isScratchingNow) return;
+      const diff = touchStartY - e.changedTouches[0].clientY;
+      if (diff > 35) goToPage(currentPage + 1);
+      else if (diff < -35) goToPage(currentPage - 1);
+    }, { passive: true });
+
+    // Mouse Wheel (Desktop support)
+    appEl.addEventListener('wheel', (e) => {
+      if (!inviteOpened) return;
+      e.preventDefault();
+      if (e.deltaY > 20) goToPage(currentPage + 1);
+      else if (e.deltaY < -20) goToPage(currentPage - 1);
+    }, { passive: false });
+
+    // Keyboard Arrows
+    window.addEventListener('keydown', (e) => {
+      if (!inviteOpened) return;
+      if (e.key === 'ArrowDown') goToPage(currentPage + 1);
+      if (e.key === 'ArrowUp') goToPage(currentPage - 1);
+    });
+
+    // =========================================
+    // HEART SCRATCH TO REVEAL (IVORY INSIDE, 8% REVEAL)
+    // =========================================
     (function initHeartScratch() {
       const canvas = document.getElementById('heartScratchCanvas');
       if (!canvas) return;
@@ -892,7 +909,6 @@
       ctx.font = '400 10px Montserrat, sans-serif';
       ctx.fillText('TO REVEAL DATE', w / 2, h / 2 + 14);
 
-      let scratching = false;
       let revealed = false;
 
       function getPos(e) {
@@ -906,8 +922,9 @@
       }
 
       function scratch(e) {
-        if (!scratching || revealed) return;
+        if (!isScratchingNow || revealed) return;
         e.preventDefault();
+        e.stopPropagation();
         const pos = getPos(e);
         ctx.globalCompositeOperation = 'destination-out';
         ctx.beginPath();
@@ -927,19 +944,22 @@
           revealed = true;
           canvas.style.opacity = '0';
           canvas.style.pointerEvents = 'none';
+          isScratchingNow = false;
         }
       }
 
-      canvas.addEventListener('mousedown', (e) => { scratching = true; scratch(e); });
+      canvas.addEventListener('mousedown', (e) => { isScratchingNow = true; scratch(e); });
       canvas.addEventListener('mousemove', scratch);
-      window.addEventListener('mouseup', () => { scratching = false; });
+      window.addEventListener('mouseup', () => { isScratchingNow = false; });
 
-      canvas.addEventListener('touchstart', (e) => { scratching = true; scratch(e); }, { passive: false });
+      canvas.addEventListener('touchstart', (e) => {
+        if (!revealed) { isScratchingNow = true; scratch(e); }
+      }, { passive: false });
       canvas.addEventListener('touchmove', scratch, { passive: false });
-      window.addEventListener('touchend', () => { scratching = false; });
+      window.addEventListener('touchend', () => { setTimeout(() => { isScratchingNow = false; }, 100); });
     })();
 
-    // Countdown (26 Jan 2027, 11:45 AM IST — Shubh Lagna)
+    // Countdown (26 Jan 2027, 11:45 AM IST)
     const targetDate = new Date('2027-01-26T11:45:00+05:30').getTime();
     function updateCountdown() {
       const diff = Math.max(0, targetDate - Date.now());
