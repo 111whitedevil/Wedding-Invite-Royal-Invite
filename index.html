@@ -926,14 +926,17 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Gallery Slider
+       // Gallery Slider (Auto + Manual Left/Right Swipe + Dots)
     const slides = document.querySelectorAll('.slide');
     const dotsBox = document.getElementById('dots');
+    const slidesWrap = document.querySelector('.slides');
     let idx = 0;
+    let slideTimer;
+
     slides.forEach((_, i) => {
       const b = document.createElement('button');
       b.className = 'dot' + (i === 0 ? ' active' : '');
-      b.addEventListener('click', () => go(i));
+      b.addEventListener('click', () => { go(i); restartTimer(); });
       dotsBox.appendChild(b);
     });
     const dots = document.querySelectorAll('.dot');
@@ -945,7 +948,57 @@
       slides[idx].classList.add('active');
       dots[idx].classList.add('active');
     }
-    setInterval(() => go(idx + 1), 3800);
+
+    function restartTimer() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => go(idx + 1), 3800);
+    }
+    restartTimer();
+
+    // Touch Swipe (Horizontal) for Gallery
+    let gStartX = 0;
+    let gEndX = 0;
+
+    slidesWrap.addEventListener('touchstart', (e) => {
+      gStartX = e.touches[0].clientX;
+      gEndX = gStartX;
+      e.stopPropagation(); // Page vertical swipe ko trigger na kare
+    }, { passive: true });
+
+    slidesWrap.addEventListener('touchmove', (e) => {
+      gEndX = e.touches[0].clientX;
+    }, { passive: true });
+
+    slidesWrap.addEventListener('touchend', (e) => {
+      const diffX = gStartX - gEndX;
+      if (Math.abs(diffX) > 35) {
+        if (diffX > 0) go(idx + 1); // Left swipe -> Next
+        else go(idx - 1);           // Right swipe -> Prev
+        restartTimer();
+        e.stopPropagation();
+      }
+    }, { passive: true });
+
+    // Mouse Drag (Desktop support)
+    let gMouseDown = false;
+    let gMouseStartX = 0;
+
+    slidesWrap.addEventListener('mousedown', (e) => {
+      gMouseDown = true;
+      gMouseStartX = e.clientX;
+    });
+
+    window.addEventListener('mouseup', (e) => {
+      if (!gMouseDown) return;
+      gMouseDown = false;
+      const diffX = gMouseStartX - e.clientX;
+      if (Math.abs(diffX) > 35) {
+        if (diffX > 0) go(idx + 1);
+        else go(idx - 1);
+        restartTimer();
+      }
+    });
+
   </script>
 </body>
 </html>
