@@ -153,7 +153,7 @@
     }
 
     /* =========================================
-       PAGE 1: HERO (place-bg.png — clean subtle edge fade, NO box blur)
+       PAGE 1: HERO (place-bg.png — clean subtle edge fade)
        ========================================= */
     #page1 {
       min-height: 100dvh;
@@ -168,7 +168,6 @@
       overflow: hidden;
     }
 
-    /* Subtle edge blend only at the very bottom (75px instead of 150px box) */
     #page1::after {
       content: "";
       position: absolute;
@@ -316,7 +315,7 @@
     }
 
     /* =========================================
-       HEART SHAPE + SCRATCH TO REVEAL
+       HEART SHAPE + LAVENDER REVEAL + SCRATCH
        ========================================= */
     .heart-stage {
       position: relative;
@@ -338,7 +337,7 @@
       position: absolute;
       inset: 0;
       clip-path: path('M130,224 C130,224 14,152 14,76 C14,34 46,8 82,8 C106,8 122,22 130,38 C138,22 154,8 178,8 C214,8 246,34 246,76 C246,152 130,224 130,224 Z');
-      background: linear-gradient(160deg, #521320 0%, #2c0910 100%);
+      background: linear-gradient(145deg, #efe8fa 0%, #d4c2ee 55%, #b89fd9 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -349,9 +348,10 @@
     .heart-date-label {
       font-family: 'Montserrat', sans-serif;
       font-size: 8px;
+      font-weight: 600;
       letter-spacing: 2.2px;
       text-transform: uppercase;
-      color: var(--gold);
+      color: #5b2e6f;
       margin-bottom: 4px;
     }
 
@@ -359,18 +359,18 @@
       font-family: 'Cinzel', serif;
       font-size: 24px;
       letter-spacing: 2px;
-      color: var(--gold-bright);
-      font-weight: 600;
+      color: #2c0910;
+      font-weight: 700;
       line-height: 1.2;
     }
 
     .heart-date-loc {
       font-family: 'Montserrat', sans-serif;
       font-size: 8px;
+      font-weight: 600;
       letter-spacing: 1.8px;
       text-transform: uppercase;
-      color: var(--ivory);
-      opacity: 0.85;
+      color: #48111c;
       margin-top: 6px;
     }
 
@@ -806,7 +806,7 @@
     }, { threshold: 0.06 });
     revealItems.forEach(el => observer.observe(el));
 
-    // Heart Scratch to Reveal — auto-reveals with just a light scratch (8%)
+    // Heart Scratch to Reveal — auto-reveals quickly on a light scratch (8%)
     (function initHeartScratch() {
       const canvas = document.getElementById('heartScratchCanvas');
       if (!canvas) return;
@@ -860,7 +860,6 @@
         for (let i = 3; i < data.length; i += 4) {
           if (data[i] < 128) cleared++;
         }
-        // Auto-reveal quickly on a light scratch (8%)
         if (cleared / total > 0.08) {
           revealed = true;
           canvas.style.opacity = '0';
