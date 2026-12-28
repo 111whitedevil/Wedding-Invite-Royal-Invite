@@ -413,6 +413,8 @@
       aspect-ratio: 4/5;
       overflow: hidden;
       background: #22050a;
+      cursor: grab;
+      user-select: none;
     }
     .slide {
       position: absolute;
@@ -428,7 +430,7 @@
       letter-spacing: 2px;
     }
     .slide.active { opacity: 1; }
-    .slide img { width: 100%; height: 100%; object-fit: cover; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 
     .dots {
       display: flex;
@@ -447,7 +449,7 @@
     .dot.active { background: var(--gold-bright); width: 24px; }
 
     /* =========================================
-       PAGE 4: CENTERED ORNATE EVENT CARDS (1st photo style)
+       PAGE 4: CENTERED ORNATE EVENT CARDS
        ========================================= */
     .events-stack {
       width: 100%;
@@ -457,7 +459,6 @@
       flex-direction: column;
       gap: 11px;
     }
-
     .event-box {
       background: transparent;
       border: 1px solid var(--gold-soft);
@@ -466,7 +467,6 @@
       padding: 13px 16px;
       text-align: center;
     }
-
     .event-box-title {
       font-family: 'Cinzel', serif;
       font-size: 13px;
@@ -477,7 +477,6 @@
       line-height: 1.25;
       margin-bottom: 4px;
     }
-
     .event-box-date {
       font-family: 'Montserrat', sans-serif;
       font-size: 8px;
@@ -487,25 +486,21 @@
       color: var(--gold);
       margin-bottom: 6px;
     }
-
     .event-box-list {
       font-size: 13px;
       color: rgba(248, 239, 226, 0.92);
       line-height: 1.38;
     }
-
     .event-box-list strong {
       font-weight: 600;
       color: var(--gold-bright);
     }
-
     .event-box-venue {
       font-style: italic;
       font-size: 12.5px;
       color: rgba(248, 239, 226, 0.78);
       margin-top: 5px;
     }
-
     .map-btn-box {
       display: inline-block;
       margin-top: 9px;
@@ -522,11 +517,11 @@
     .map-btn-box:hover { background: rgba(210, 174, 124, 0.14); }
 
     /* =========================================
-       PAGE 5: VENUE & LOCATION + FOOTER ARCH
+       PAGE 5: THE VENUE + BLESSING QUOTE
        ========================================= */
     .venue-card {
       width: 100%;
-      max-width: 330px;
+      max-width: 335px;
       margin: 0 auto 18px;
       background: linear-gradient(160deg, rgba(72,17,28,0.78) 0%, rgba(36,7,13,0.95) 100%);
       border: 1px solid var(--gold);
@@ -538,7 +533,7 @@
     }
     .venue-card img {
       width: 100%;
-      height: 155px;
+      height: 170px;
       object-fit: cover;
       border-radius: 4px;
       border: 1px solid var(--gold-soft);
@@ -547,7 +542,7 @@
     }
     .venue-name {
       font-family: 'Great Vibes', cursive;
-      font-size: 32px;
+      font-size: 34px;
       color: var(--gold-bright);
       line-height: 1.15;
       margin-bottom: 4px;
@@ -563,7 +558,7 @@
     }
     .venue-btn {
       display: inline-block;
-      padding: 9px 20px;
+      padding: 9px 22px;
       border: 1px solid var(--gold);
       color: var(--gold-bright);
       text-decoration: none;
@@ -576,31 +571,59 @@
     }
     .venue-btn:hover { background: rgba(210,174,124,0.14); }
 
+    .blessing-quote {
+      max-width: 310px;
+      margin: 0 auto;
+      font-size: 14.5px;
+      font-style: italic;
+      color: rgba(248, 239, 226, 0.88);
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       PAGE 6: CLOSING ARCH (Devashish & Gauri)
+       ========================================= */
     .footer-arch {
       width: 100%;
-      max-width: 280px;
+      max-width: 325px;
       margin: 0 auto;
-      padding: 18px 16px 14px;
+      padding: 58px 26px 40px;
       border: 1px solid var(--gold);
       outline: 1px solid var(--gold-line);
-      outline-offset: -5px;
-      border-radius: 140px 140px 6px 6px;
-      background: linear-gradient(180deg, rgba(72,17,28,0.6) 0%, rgba(31,6,11,0.9) 100%);
+      outline-offset: -7px;
+      border-radius: 170px 170px 6px 6px;
+      background: linear-gradient(180deg, rgba(72,17,28,0.68) 0%, rgba(31,6,11,0.92) 100%);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
     }
     .footer-names {
       font-family: 'Great Vibes', cursive;
-      font-size: 26px;
-      line-height: 1.15;
+      font-size: 38px;
+      line-height: 1.2;
       color: var(--gold-bright);
-      margin-bottom: 2px;
+      margin-bottom: 12px;
     }
     .footer-meta {
       font-family: 'Montserrat', sans-serif;
-      font-size: 7px;
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .closing-msg {
+      font-size: 15px;
+      font-style: italic;
+      color: rgba(248, 239, 226, 0.9);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .closing-family {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8.5px;
       letter-spacing: 1.8px;
       text-transform: uppercase;
-      color: var(--ivory);
-      opacity: 0.82;
+      color: var(--gold-bright);
+      line-height: 1.6;
     }
   </style>
 </head>
@@ -675,7 +698,7 @@
         <div class="nav-hint" onclick="goToPage(2)">Swipe Up ↓</div>
       </section>
 
-      <!-- PAGE 3: PHOTO GALLERY (5 PHOTOS .jpeg) -->
+      <!-- PAGE 3: PHOTO GALLERY (5 PHOTOS .jpeg — Auto + Manual Swipe) -->
       <section class="page" id="page3">
         <div class="eyebrow">Our Moments</div>
         <div class="section-title">The Gallery</div>
@@ -736,11 +759,11 @@
         <div class="nav-hint" onclick="goToPage(4)">Swipe Up ↓</div>
       </section>
 
-      <!-- PAGE 5: THE VENUE & LOCATION + FOOTER ARCH -->
+      <!-- PAGE 5: THE VENUE (Separate Page) -->
       <section class="page" id="page5">
         <div class="eyebrow">The Venue</div>
         <div class="section-title">Location</div>
-        <div class="gold-divider" style="margin:8px auto 14px;">◆</div>
+        <div class="gold-divider" style="margin:8px auto 16px;">◆</div>
 
         <div class="venue-card">
           <img src="venue.jpg" alt="Nakhrali Dhani Resort & Marriage Garden" onerror="this.style.display='none';" />
@@ -749,10 +772,32 @@
           <a class="venue-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Nakhrali+Dhani+Resort+%26+Marriage+Garden/@22.7204739,75.6638541,9.61z/data=!4m9!3m8!1s0x3962f9509ace66af:0xbf58761a9b6d6c90!5m2!4m1!1i2!8m2!3d22.6373436!4d75.799445!16s%2Fg%2F1trc3c13?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">View on Google Maps</a>
         </div>
 
+        <div class="blessing-quote">
+          Rishton ki sugandh aur sneh ki mithaas se jeevan ke aangan mehakte hain. Your love, blessings, and presence are the greatest gifts we could ever ask for.
+        </div>
+        <div class="nav-hint" onclick="goToPage(5)">Swipe Up ↓</div>
+      </section>
+
+      <!-- PAGE 6: CLOSING ARCH — DEVASHISH & GAURI (Separate Page) -->
+      <section class="page" id="page6">
+        <div class="eyebrow" style="margin-bottom:10px;">With All Our Hearts</div>
+        <div class="script-heading" style="font-size:28px; margin-bottom:22px; line-height:1.3;">
+          Two souls. One heart.<br />
+          One promise. Forever in God's love.
+        </div>
+
         <div class="footer-arch">
           <div class="footer-names">Devashish &amp; Gauri</div>
           <div class="footer-meta">26 Jan 2027 · Nakhrali Dhani, Rau</div>
+          <div class="closing-msg">
+            Your presence and blessings will make our celebrations even more special.
+          </div>
+          <div class="closing-family">
+            Awaiting your gracious presence,<br />
+            <strong style="color:var(--gold-bright);">Raghuvanshi Family</strong>
+          </div>
         </div>
+
         <div class="nav-hint" onclick="goToPage(0)">Back to Top ↑</div>
       </section>
 
@@ -926,7 +971,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-       // Gallery Slider (Auto + Manual Left/Right Swipe + Dots)
+    // Gallery Slider (Auto + Manual Left/Right Swipe + Dots)
     const slides = document.querySelectorAll('.slide');
     const dotsBox = document.getElementById('dots');
     const slidesWrap = document.querySelector('.slides');
@@ -955,14 +1000,13 @@
     }
     restartTimer();
 
-    // Touch Swipe (Horizontal) for Gallery
     let gStartX = 0;
     let gEndX = 0;
 
     slidesWrap.addEventListener('touchstart', (e) => {
       gStartX = e.touches[0].clientX;
       gEndX = gStartX;
-      e.stopPropagation(); // Page vertical swipe ko trigger na kare
+      e.stopPropagation();
     }, { passive: true });
 
     slidesWrap.addEventListener('touchmove', (e) => {
@@ -972,14 +1016,13 @@
     slidesWrap.addEventListener('touchend', (e) => {
       const diffX = gStartX - gEndX;
       if (Math.abs(diffX) > 35) {
-        if (diffX > 0) go(idx + 1); // Left swipe -> Next
-        else go(idx - 1);           // Right swipe -> Prev
+        if (diffX > 0) go(idx + 1);
+        else go(idx - 1);
         restartTimer();
         e.stopPropagation();
       }
     }, { passive: true });
 
-    // Mouse Drag (Desktop support)
     let gMouseDown = false;
     let gMouseStartX = 0;
 
@@ -998,7 +1041,6 @@
         restartTimer();
       }
     });
-
   </script>
 </body>
 </html>
