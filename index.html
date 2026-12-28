@@ -21,7 +21,10 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
 
     body {
       background: var(--bg-dark);
@@ -29,6 +32,7 @@
       color: var(--ivory);
       line-height: 1.5;
       overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
     }
 
     body.locked { overflow: hidden; height: 100dvh; }
@@ -143,6 +147,7 @@
       background: linear-gradient(180deg, #2c0910 0%, #3b0d17 45%, #24070d 100%);
       box-shadow: 0 0 70px rgba(0,0,0,0.75);
       position: relative;
+      overflow-x: hidden;
       border-left: 1px solid rgba(210,174,124,0.14);
       border-right: 1px solid rgba(210,174,124,0.14);
     }
@@ -163,7 +168,6 @@
       overflow: hidden;
     }
 
-    /* Seamless gradient blend from light arch into royal burgundy */
     #page1::after {
       content: "";
       position: absolute;
@@ -228,7 +232,6 @@
       font-weight: 600;
     }
 
-    /* Fixed at bottom, crisp contrast, ZERO overlap */
     #page1 .scroll-hint {
       position: absolute;
       bottom: 26px;
@@ -255,9 +258,10 @@
        SHARED SECTION STYLES (ROYAL DARK GOLD)
        ========================================= */
     .royal-section {
-      padding: 54px 26px;
+      padding: 46px 20px;
       text-align: center;
       position: relative;
+      width: 100%;
     }
 
     .eyebrow {
@@ -284,8 +288,8 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin: 12px auto 26px;
-      width: 170px;
+      margin: 10px auto 22px;
+      width: 160px;
       color: var(--gold);
       font-size: 10px;
     }
@@ -302,9 +306,9 @@
 
     /* Subtle Reveal */
     .reveal {
-      opacity: 0.9;
-      transform: translateY(16px);
-      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0.92;
+      transform: translateY(14px);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.visible {
       opacity: 1;
@@ -312,58 +316,110 @@
     }
 
     /* =========================================
-       SAVE THE DATE & COUNTDOWN (DOUBLE FRAME)
+       HEART SHAPE + SCRATCH TO REVEAL
        ========================================= */
-    .ornate-card {
+    .heart-stage {
       position: relative;
-      padding: 34px 22px;
-      background: linear-gradient(160deg, rgba(72,17,28,0.85) 0%, rgba(44,9,16,0.95) 100%);
-      border: 1px solid var(--gold);
-      outline: 1px solid var(--gold-line);
-      outline-offset: -8px;
-      border-radius: 6px;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.45);
+      width: 260px;
+      height: 238px;
+      margin: 10px auto 22px;
+      filter: drop-shadow(0 12px 26px rgba(0,0,0,0.55));
     }
 
-    .date-big {
-      font-family: 'Cinzel', serif;
-      font-size: 30px;
-      letter-spacing: 3px;
-      color: var(--gold-bright);
-      margin: 6px 0 4px;
+    .heart-svg-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
-    .date-loc {
+    .heart-clip {
+      position: absolute;
+      inset: 0;
+      clip-path: path('M130,224 C130,224 14,152 14,76 C14,34 46,8 82,8 C106,8 122,22 130,38 C138,22 154,8 178,8 C214,8 246,34 246,76 C246,152 130,224 130,224 Z');
+      background: linear-gradient(160deg, #521320 0%, #2c0910 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 30px 36px;
+    }
+
+    .heart-date-label {
       font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
-      letter-spacing: 2.6px;
+      font-size: 8px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .heart-date-big {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      letter-spacing: 2px;
+      color: var(--gold-bright);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .heart-date-loc {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--ivory);
       opacity: 0.85;
+      margin-top: 6px;
     }
 
+    #heartScratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .scratch-hint {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.8;
+      margin-bottom: 18px;
+    }
+
+    /* Clean Countdown Bar below Heart */
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid var(--gold-soft);
+      max-width: 310px;
+      margin: 0 auto;
+      padding: 16px 12px;
+      background: linear-gradient(160deg, rgba(72,17,28,0.65) 0%, rgba(44,9,16,0.9) 100%);
+      border: 1px solid var(--gold-soft);
+      border-radius: 6px;
     }
     .c-num {
       font-family: 'Cinzel', serif;
-      font-size: 24px;
+      font-size: 22px;
       color: var(--gold-bright);
       line-height: 1.1;
     }
     .c-lbl {
       font-family: 'Montserrat', sans-serif;
-      font-size: 7.5px;
+      font-size: 7px;
       letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--ivory);
       opacity: 0.78;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     /* =========================================
@@ -371,7 +427,7 @@
        ========================================= */
     .gallery-frame {
       width: 100%;
-      max-width: 310px;
+      max-width: 300px;
       margin: 0 auto;
       padding: 8px;
       background: var(--burgundy-card);
@@ -421,81 +477,84 @@
     .dot.active { background: var(--gold-bright); width: 26px; }
 
     /* =========================================
-       ROYAL ITINERARY (VERTICAL GOLD TIMELINE)
+       ROYAL ITINERARY (FIXED — NO OVERFLOW)
        ========================================= */
     .timeline {
       position: relative;
       text-align: left;
-      padding-left: 22px;
-      margin-top: 8px;
+      padding-left: 20px;
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
     }
     .timeline::before {
       content: "";
       position: absolute;
-      left: 5px;
-      top: 12px;
-      bottom: 12px;
+      left: 4px;
+      top: 14px;
+      bottom: 14px;
       width: 1px;
       background: linear-gradient(to bottom, transparent, var(--gold), var(--gold), transparent);
     }
 
     .event-card {
       position: relative;
-      background: linear-gradient(145deg, rgba(72,17,28,0.7) 0%, rgba(40,8,14,0.92) 100%);
+      width: 100%;
+      background: linear-gradient(145deg, rgba(72,17,28,0.72) 0%, rgba(40,8,14,0.92) 100%);
       border: 1px solid var(--gold-soft);
       border-radius: 6px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      word-wrap: break-word;
     }
     .event-card:last-child { margin-bottom: 0; }
     .event-card::before {
       content: "";
       position: absolute;
-      left: -21.5px;
-      top: 24px;
-      width: 9px;
-      height: 9px;
+      left: -20px;
+      top: 20px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--gold-bright);
-      box-shadow: 0 0 0 3px var(--burgundy-deep), 0 0 10px var(--gold);
+      box-shadow: 0 0 0 3px var(--burgundy-deep), 0 0 8px var(--gold);
     }
 
     .ev-date {
       font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
-      letter-spacing: 1.6px;
+      font-size: 8px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     .ev-title {
       font-family: 'Cinzel', serif;
-      font-size: 16px;
-      letter-spacing: 1px;
+      font-size: 14.5px;
+      letter-spacing: 0.7px;
       color: var(--ivory);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
+      line-height: 1.25;
     }
     .ev-venue {
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-style: italic;
       color: rgba(248, 239, 226, 0.78);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .ev-btn {
       display: inline-block;
       font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
-      letter-spacing: 1.8px;
+      font-size: 8px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--gold-bright);
       text-decoration: none;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border: 1px solid var(--gold-soft);
       border-radius: 3px;
-      transition: background 0.25s;
     }
-    .ev-btn:hover { background: rgba(210,174,124,0.14); }
 
     /* =========================================
        DRESS CODE & FOOTER ARCH
@@ -504,11 +563,11 @@
       display: flex;
       justify-content: center;
       gap: 24px;
-      margin: 20px 0 34px;
+      margin: 20px 0 30px;
     }
     .swatch {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
       margin: 0 auto 7px;
@@ -523,13 +582,13 @@
     }
 
     footer {
-      padding: 20px 26px 68px;
+      padding: 16px 24px 64px;
       text-align: center;
     }
     .footer-arch {
-      max-width: 330px;
+      max-width: 320px;
       margin: 0 auto;
-      padding: 60px 26px 38px;
+      padding: 58px 24px 36px;
       border: 1px solid var(--gold);
       outline: 1px solid var(--gold-line);
       outline-offset: -7px;
@@ -576,7 +635,7 @@
 
   <main class="app">
 
-    <!-- PAGE 1: HERO (place-bg.png with smooth burgundy fade) -->
+    <!-- PAGE 1: HERO -->
     <section id="page1">
       <div class="hero-content">
         <div class="hero-eyebrow">With Divine Blessings</div>
@@ -590,12 +649,26 @@
       <div class="scroll-hint" onclick="document.getElementById('page2').scrollIntoView({behavior:'smooth'})">Scroll ↓</div>
     </section>
 
-    <!-- SAVE THE DATE & COUNTDOWN -->
+    <!-- HEART SHAPE SCRATCH TO REVEAL + COUNTDOWN -->
     <section class="royal-section" id="page2">
-      <div class="reveal ornate-card">
-        <div class="eyebrow">Save The Date</div>
-        <div class="date-big">16 · 02 · 2027</div>
-        <div class="date-loc">Udaipur, Rajasthan</div>
+      <div class="reveal">
+        <div class="eyebrow">A Date to Hold Close</div>
+        <div class="section-title">Save The Date</div>
+
+        <div class="heart-stage">
+          <div class="heart-clip">
+            <div class="heart-date-label">You're Invited</div>
+            <div class="heart-date-big">16 · 02 · 2027</div>
+            <div class="heart-date-loc">Udaipur, Rajasthan</div>
+            <canvas id="heartScratchCanvas"></canvas>
+          </div>
+          <!-- Golden Heart Border -->
+          <svg class="heart-svg-bg" viewBox="0 0 260 238" fill="none">
+            <path d="M130,224 C130,224 14,152 14,76 C14,34 46,8 82,8 C106,8 122,22 130,38 C138,22 154,8 178,8 C214,8 246,34 246,76 C246,152 130,224 130,224 Z" stroke="#d2ae7c" stroke-width="2.5" />
+          </svg>
+        </div>
+
+        <div class="scratch-hint">✦ Scratch the heart to reveal the date ✦</div>
 
         <div class="countdown">
           <div><div class="c-num" id="days">00</div><div class="c-lbl">Days</div></div>
@@ -727,6 +800,7 @@
       }
     });
 
+    // Smooth Reveal
     const revealItems = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -735,6 +809,77 @@
     }, { threshold: 0.08 });
     revealItems.forEach(el => observer.observe(el));
 
+    // Heart Scratch to Reveal
+    (function initHeartScratch() {
+      const canvas = document.getElementById('heartScratchCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = 260, h = 238;
+      canvas.width = w;
+      canvas.height = h;
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#e8cfa3');
+      grad.addColorStop(0.5, '#c69a4a');
+      grad.addColorStop(1, '#9e722b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = '#2c0910';
+      ctx.font = '600 12px Montserrat, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SCRATCH HERE', w / 2, h / 2 - 4);
+      ctx.font = '400 10px Montserrat, sans-serif';
+      ctx.fillText('TO REVEAL DATE', w / 2, h / 2 + 14);
+
+      let scratching = false;
+      let revealed = false;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (w / rect.width),
+          y: (clientY - rect.top) * (h / rect.height)
+        };
+      }
+
+      function scratch(e) {
+        if (!scratching || revealed) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+        ctx.fill();
+        checkReveal();
+      }
+
+      function checkReveal() {
+        const data = ctx.getImageData(0, 0, w, h).data;
+        let cleared = 0;
+        const total = data.length / 4;
+        for (let i = 3; i < data.length; i += 4) {
+          if (data[i] < 128) cleared++;
+        }
+        if (cleared / total > 0.30) {
+          revealed = true;
+          canvas.style.opacity = '0';
+          canvas.style.pointerEvents = 'none';
+        }
+      }
+
+      canvas.addEventListener('mousedown', (e) => { scratching = true; scratch(e); });
+      canvas.addEventListener('mousemove', scratch);
+      window.addEventListener('mouseup', () => { scratching = false; });
+
+      canvas.addEventListener('touchstart', (e) => { scratching = true; scratch(e); }, { passive: false });
+      canvas.addEventListener('touchmove', scratch, { passive: false });
+      window.addEventListener('touchend', () => { scratching = false; });
+    })();
+
+    // Countdown
     const targetDate = new Date('2027-02-16T19:00:00+05:30').getTime();
     function updateCountdown() {
       const diff = Math.max(0, targetDate - Date.now());
@@ -746,6 +891,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
+    // Gallery Slider
     const slides = document.querySelectorAll('.slide');
     const dotsBox = document.getElementById('dots');
     let idx = 0;
