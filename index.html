@@ -221,13 +221,13 @@
        GOLDEN EMBROIDERED FRAME (border.png — Page 2 to Page 6 ONLY)
        ========================================= */
     .page:not(#page1) {
-      padding: 48px 34px 66px;
+      padding: 68px 46px 76px;
     }
 
     .page:not(#page1)::before {
       content: "";
       position: absolute;
-      inset: 8px;
+      inset: 2px;
       background-image: url('border.png');
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -245,7 +245,7 @@
     /* Swipe Navigation Bar at Bottom of Each Page */
     .nav-hint {
       position: absolute;
-      bottom: 18px;
+      bottom: 42px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 6;
@@ -273,6 +273,9 @@
     #page1 {
       background: url('place-bg.png') center/cover no-repeat var(--burgundy-deep);
       padding: 135px 72px 80px;
+    }
+    #page1 .nav-hint {
+      bottom: 24px;
     }
 
     .hero-eyebrow {
@@ -338,7 +341,7 @@
     }
     .script-heading {
       font-family: 'Great Vibes', cursive;
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 400;
       color: var(--gold-bright);
       line-height: 1.1;
@@ -348,8 +351,8 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin: 8px auto 16px;
-      width: 145px;
+      margin: 8px auto 14px;
+      width: 135px;
       color: var(--gold);
       font-size: 10px;
     }
@@ -369,9 +372,9 @@
        ========================================= */
     .heart-stage {
       position: relative;
-      width: 246px;
-      height: 226px;
-      margin: 10px auto 12px;
+      width: 240px;
+      height: 220px;
+      margin: 8px auto 12px;
       filter: drop-shadow(0 12px 26px rgba(0,0,0,0.55));
     }
     .heart-svg-bg {
@@ -384,13 +387,13 @@
     .heart-clip {
       position: absolute;
       inset: 0;
-      clip-path: path('M123,212 C123,212 13,144 13,72 C13,32 43,8 78,8 C100,8 115,21 123,36 C131,21 146,8 168,8 C203,8 233,32 233,72 C233,144 123,212 123,212 Z');
+      clip-path: path('M120,206 C120,206 12,140 12,70 C12,31 42,8 76,8 C98,8 112,20 120,35 C128,20 142,8 164,8 C198,8 228,31 228,70 C228,140 120,206 120,206 Z');
       background: linear-gradient(145deg, #fffdf8 0%, #f7eee0 55%, #eadbc5 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px 24px 30px;
+      padding: 18px 22px 28px;
     }
     .heart-date-label {
       font-family: 'Montserrat', sans-serif;
@@ -403,7 +406,7 @@
     }
     .heart-date-big {
       font-family: 'Cinzel', serif;
-      font-size: 22px;
+      font-size: 21px;
       letter-spacing: 2px;
       color: #3a0d16;
       font-weight: 700;
@@ -411,9 +414,9 @@
     }
     .heart-date-loc {
       font-family: 'Montserrat', sans-serif;
-      font-size: 7px;
+      font-size: 6.8px;
       font-weight: 600;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       color: #5c1624;
       margin-top: 6px;
@@ -429,35 +432,35 @@
     }
     .scratch-hint {
       font-family: 'Montserrat', sans-serif;
-      font-size: 7.8px;
+      font-size: 7.5px;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--gold);
       opacity: 0.85;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       width: 100%;
-      max-width: 285px;
+      max-width: 268px;
       margin: 0 auto;
-      padding: 13px 8px;
+      padding: 12px 8px;
       background: linear-gradient(160deg, rgba(72,17,28,0.65) 0%, rgba(44,9,16,0.9) 100%);
       border: 1px solid var(--gold-soft);
       border-radius: 6px;
     }
     .c-num {
       font-family: 'Cinzel', serif;
-      font-size: 20px;
+      font-size: 19px;
       color: var(--gold-bright);
       line-height: 1.1;
     }
     .c-lbl {
       font-family: 'Montserrat', sans-serif;
       font-size: 6.8px;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--ivory);
       opacity: 0.78;
@@ -469,9 +472,9 @@
        ========================================= */
     .gallery-frame {
       width: 100%;
-      max-width: 270px;
+      max-width: 245px;
       margin: 0 auto;
-      padding: 7px;
+      padding: 6px;
       background: var(--burgundy-card);
       border: 1px solid var(--gold);
       outline: 1px solid var(--gold-line);
@@ -508,7 +511,7 @@
       display: flex;
       justify-content: center;
       gap: 7px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .dot {
       width: 16px;
@@ -525,7 +528,7 @@
        ========================================= */
     .events-stack {
       width: 100%;
-      max-width: 300px;
+      max-width: 268px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -536,14 +539,14 @@
       border: 1.5px solid var(--gold);
       outline: 1px solid rgba(184, 146, 90, 0.6);
       outline-offset: -5px;
-      padding: 11px 12px;
+      padding: 10px 10px;
       text-align: center;
       box-shadow: 0 10px 24px rgba(0,0,0,0.35);
     }
     .event-box-title {
       font-family: 'Cinzel', serif;
-      font-size: 11.8px;
-      letter-spacing: 1.4px;
+      font-size: 11px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       font-weight: 600;
       color: #3a0d16;
@@ -552,15 +555,15 @@
     }
     .event-box-date {
       font-family: 'Montserrat', sans-serif;
-      font-size: 7.5px;
+      font-size: 7.2px;
       font-weight: 600;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
       color: #7c4d2b;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .event-box-list {
-      font-size: 12.2px;
+      font-size: 11.8px;
       color: #4a2a2f;
       line-height: 1.35;
     }
@@ -570,21 +573,21 @@
     }
     .event-box-venue {
       font-style: italic;
-      font-size: 11.8px;
+      font-size: 11.5px;
       color: #6b474c;
-      margin-top: 4px;
+      margin-top: 3px;
     }
     .map-btn-box {
       display: inline-block;
-      margin-top: 7px;
-      padding: 6px 14px;
+      margin-top: 6px;
+      padding: 5px 12px;
       border: 1px solid #7c4d2b;
       color: #3a0d16;
       text-decoration: none;
       font-family: 'Montserrat', sans-serif;
-      font-size: 7.5px;
+      font-size: 7.2px;
       font-weight: 600;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       transition: background 0.25s;
     }
@@ -595,19 +598,19 @@
        ========================================= */
     .venue-card {
       width: 100%;
-      max-width: 295px;
+      max-width: 268px;
       margin: 0 auto 14px;
       background: linear-gradient(160deg, rgba(72,17,28,0.78) 0%, rgba(36,7,13,0.95) 100%);
       border: 1px solid var(--gold);
       outline: 1px solid var(--gold-line);
       outline-offset: -6px;
       border-radius: 6px;
-      padding: 20px 16px;
+      padding: 18px 14px;
       box-shadow: 0 14px 32px rgba(0,0,0,0.45);
     }
     .venue-card img {
       width: 100%;
-      height: 155px;
+      height: 145px;
       object-fit: cover;
       border-radius: 4px;
       border: 1px solid var(--gold-soft);
@@ -616,15 +619,15 @@
     }
     .venue-name {
       font-family: 'Great Vibes', cursive;
-      font-size: 32px;
+      font-size: 30px;
       color: var(--gold-bright);
       line-height: 1.15;
       margin-bottom: 4px;
     }
     .venue-addr {
       font-family: 'Montserrat', sans-serif;
-      font-size: 8px;
-      letter-spacing: 1.4px;
+      font-size: 7.6px;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
       color: var(--ivory);
       opacity: 0.85;
@@ -632,13 +635,13 @@
     }
     .venue-btn {
       display: inline-block;
-      padding: 8px 18px;
+      padding: 7px 16px;
       border: 1px solid var(--gold);
       color: var(--gold-bright);
       text-decoration: none;
       font-family: 'Montserrat', sans-serif;
-      font-size: 8px;
-      letter-spacing: 1.8px;
+      font-size: 7.6px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       border-radius: 3px;
       transition: background 0.25s;
@@ -646,9 +649,9 @@
     .venue-btn:hover { background: rgba(210,174,124,0.14); }
 
     .blessing-quote {
-      max-width: 280px;
+      max-width: 260px;
       margin: 0 auto;
-      font-size: 13.5px;
+      font-size: 13px;
       font-style: italic;
       color: rgba(248, 239, 226, 0.88);
       line-height: 1.48;
@@ -659,9 +662,9 @@
        ========================================= */
     .footer-arch {
       width: 100%;
-      max-width: 290px;
+      max-width: 265px;
       margin: 0 auto;
-      padding: 50px 22px 34px;
+      padding: 46px 18px 30px;
       border: 1px solid var(--gold);
       outline: 1px solid var(--gold-line);
       outline-offset: -6px;
@@ -671,30 +674,30 @@
     }
     .footer-names {
       font-family: 'Great Vibes', cursive;
-      font-size: 36px;
+      font-size: 33px;
       line-height: 1.2;
       color: var(--gold-bright);
       margin-bottom: 10px;
     }
     .footer-meta {
       font-family: 'Montserrat', sans-serif;
-      font-size: 7.5px;
-      letter-spacing: 1.8px;
+      font-size: 7.2px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .closing-msg {
-      font-size: 14px;
+      font-size: 13.5px;
       font-style: italic;
       color: rgba(248, 239, 226, 0.9);
-      line-height: 1.5;
-      margin-bottom: 14px;
+      line-height: 1.48;
+      margin-bottom: 12px;
     }
     .closing-family {
       font-family: 'Montserrat', sans-serif;
-      font-size: 8px;
-      letter-spacing: 1.6px;
+      font-size: 7.8px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--gold-bright);
       line-height: 1.6;
@@ -768,8 +771,8 @@
             <div class="heart-date-loc">Nakhrali Dhani, Rau (M.P.)</div>
             <canvas id="heartScratchCanvas"></canvas>
           </div>
-          <svg class="heart-svg-bg" viewBox="0 0 246 226" fill="none">
-            <path d="M123,212 C123,212 13,144 13,72 C13,32 43,8 78,8 C100,8 115,21 123,36 C131,21 146,8 168,8 C203,8 233,32 233,72 C233,144 123,212 123,212 Z" stroke="#d2ae7c" stroke-width="2.5" />
+          <svg class="heart-svg-bg" viewBox="0 0 240 220" fill="none">
+            <path d="M120,206 C120,206 12,140 12,70 C12,31 42,8 76,8 C98,8 112,20 120,35 C128,20 142,8 164,8 C198,8 228,31 228,70 C228,140 120,206 120,206 Z" stroke="#d2ae7c" stroke-width="2.5" />
           </svg>
         </div>
 
@@ -806,7 +809,7 @@
       <!-- PAGE 4: ITINERARY (Centered Cream Double-Border Cards) -->
       <section class="page" id="page4">
         <div class="eyebrow">Vaivahik Karyakram</div>
-        <div class="script-heading" style="font-size:32px;">Days filled with joy</div>
+        <div class="script-heading" style="font-size:30px;">Days filled with joy</div>
         <div class="gold-divider" style="margin:6px auto 10px;">◆</div>
 
         <div class="events-stack">
@@ -867,7 +870,7 @@
       <!-- PAGE 6: CLOSING ARCH — DEVASHISH & GAURI (Separate Page) -->
       <section class="page" id="page6">
         <div class="eyebrow" style="margin-bottom:8px;">With All Our Hearts</div>
-        <div class="script-heading" style="font-size:26px; margin-bottom:18px; line-height:1.3;">
+        <div class="script-heading" style="font-size:24px; margin-bottom:16px; line-height:1.3;">
           Two souls. One heart.<br />
           One promise. Forever in God's love.
         </div>
@@ -977,7 +980,7 @@
       const canvas = document.getElementById('heartScratchCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const w = 246, h = 226;
+      const w = 240, h = 220;
       canvas.width = w;
       canvas.height = h;
 
@@ -989,11 +992,11 @@
       ctx.fillRect(0, 0, w, h);
 
       ctx.fillStyle = '#2c0910';
-      ctx.font = '600 11.5px Montserrat, sans-serif';
+      ctx.font = '600 11px Montserrat, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('SCRATCH HERE', w / 2, h / 2 - 4);
-      ctx.font = '400 9.5px Montserrat, sans-serif';
-      ctx.fillText('TO REVEAL DATE', w / 2, h / 2 + 13);
+      ctx.font = '400 9px Montserrat, sans-serif';
+      ctx.fillText('TO REVEAL DATE', w / 2, h / 2 + 12);
 
       let revealed = false;
 
@@ -1151,3 +1154,4 @@
   </script>
 </body>
 </html>
+ 
