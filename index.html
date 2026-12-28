@@ -171,33 +171,6 @@
       background: linear-gradient(180deg, #2c0910 0%, #3b0d17 50%, #24070d 100%);
     }
 
-    /* Page Indicator Dots (Right Side) */
-    .page-dots {
-      position: fixed;
-      right: calc(50% - 210px);
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 940;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    @media (max-width: 460px) { .page-dots { right: 8px; } }
-    .p-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(210, 174, 124, 0.3);
-      border: 1px solid rgba(210, 174, 124, 0.5);
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    .p-dot.active {
-      background: var(--gold-bright);
-      height: 18px;
-      border-radius: 4px;
-    }
-
     /* Swipe Navigation Bar at Bottom of Each Page */
     .nav-hint {
       position: absolute;
@@ -545,40 +518,59 @@
     }
 
     /* =========================================
-       PAGE 5: FAMILY + FOOTER ARCH (Fits in 1 screen)
+       PAGE 5: VENUE & LOCATION + FOOTER ARCH
        ========================================= */
-    .family-card {
-      background: linear-gradient(160deg, rgba(72,17,28,0.65) 0%, rgba(36,7,13,0.9) 100%);
-      border: 1px solid var(--gold-soft);
-      border-radius: 6px;
-      padding: 12px 14px;
+    .venue-card {
       width: 100%;
-      max-width: 350px;
-      margin: 0 auto 12px;
-      text-align: center;
+      max-width: 330px;
+      margin: 0 auto 18px;
+      background: linear-gradient(160deg, rgba(72,17,28,0.78) 0%, rgba(36,7,13,0.95) 100%);
+      border: 1px solid var(--gold);
+      outline: 1px solid var(--gold-line);
+      outline-offset: -7px;
+      border-radius: 6px;
+      padding: 24px 18px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.45);
     }
-    .fam-heading {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 7.5px;
-      font-weight: 600;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 2px;
+    .venue-card img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--gold-soft);
+      margin: 12px 0 14px;
+      background: #22050a;
     }
-    .fam-sub {
-      font-size: 10.5px;
-      font-style: italic;
+    .venue-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 32px;
       color: var(--gold-bright);
-      margin-bottom: 1px;
+      line-height: 1.15;
+      margin-bottom: 4px;
     }
-    .fam-names {
-      font-size: 11.5px;
+    .venue-addr {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
       color: var(--ivory);
-      line-height: 1.32;
-      margin-bottom: 8px;
+      opacity: 0.85;
+      margin-bottom: 14px;
     }
-    .fam-names:last-child { margin-bottom: 0; }
+    .venue-btn {
+      display: inline-block;
+      padding: 9px 20px;
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 3px;
+      transition: background 0.25s;
+    }
+    .venue-btn:hover { background: rgba(210,174,124,0.14); }
 
     .footer-arch {
       width: 100%;
@@ -614,9 +606,6 @@
     <source src="wedding-music.mp3" type="audio/mpeg" />
   </audio>
   <button class="audio-btn" id="audioToggle" aria-label="Toggle Music">🔇</button>
-
-  <!-- Right Side Page Dots -->
-  <div class="page-dots" id="pageDots"></div>
 
   <!-- ROYAL SPLIT CURTAIN OPENING -->
   <div class="curtain-overlay" id="curtainOverlay">
@@ -747,38 +736,17 @@
         <div class="nav-hint" onclick="goToPage(4)">Swipe Up ↓</div>
       </section>
 
-      <!-- PAGE 5: FAMILY + FOOTER ARCH -->
+      <!-- PAGE 5: THE VENUE & LOCATION + FOOTER ARCH -->
       <section class="page" id="page5">
-        <div class="eyebrow">With Best Compliments From</div>
-        <div class="section-title" style="font-size:18px;">Our Loving Family</div>
-        <div class="gold-divider" style="margin:6px auto 10px;">◆</div>
+        <div class="eyebrow">The Venue</div>
+        <div class="section-title">Location</div>
+        <div class="gold-divider" style="margin:8px auto 14px;">◆</div>
 
-        <div class="family-card">
-          <div class="fam-heading">Vineet</div>
-          <div class="fam-names">
-            Sau. Shanti–Yashwantsingh • Sau. Lata–Premsingh<br />
-            Sau. Urmila–Ghanshyamsingh • Sanjay • Rajkumar Raghuvanshi
-          </div>
-
-          <div class="fam-heading">Swagatatur</div>
-          <div class="fam-names">
-            Smt. Rukmani–Late Shri Santoshsingh Raghuvanshi<br />
-            Sau. Shraddha–Nitin • Sau. Shweta–Satish<br />
-            Sau. Ruchi–Prakash • Sau. Monika–Daulat Raghuvanshi
-          </div>
-
-          <div class="fam-heading">Nanihal Paksh &amp; Darshanabhilashi</div>
-          <div class="fam-names">
-            Smt. Kirti • Smt. Rama • Sau. Anusuiya–Rakesh Raghuvanshi<br />
-            Sau. Minakshi–Shekhar • Sau. Seema–Mitesh<br />
-            Meet, Jinisha, Yashasvi, Prasad
-          </div>
-
-          <div class="fam-heading">Baal Manuhar</div>
-          <div class="fam-names" style="font-style:italic; font-size:11px;">
-            “Hamare mama/chacha ki shaadi mein aapka abhinandan hai.”<br />
-            <strong style="color:var(--gold-bright); font-style:normal;">Aakarsh, Veera, Vanya, Agrim, Trishika</strong>
-          </div>
+        <div class="venue-card">
+          <img src="venue.jpg" alt="Nakhrali Dhani, Rau" onerror="this.style.display='none';" />
+          <div class="venue-name">Nakhrali Dhani</div>
+          <div class="venue-addr">Rau, Indore (M.P.) • 26 Jan 2027</div>
+          <a class="venue-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nakhrali+Dhani+Rau+Indore+MP">View on Google Maps</a>
         </div>
 
         <div class="footer-arch">
@@ -831,25 +799,15 @@
     // =========================================
     const deck = document.getElementById('deck');
     const pages = document.querySelectorAll('.page');
-    const pageDotsBox = document.getElementById('pageDots');
     let currentPage = 0;
     let isAnimating = false;
     let isScratchingNow = false;
-
-    pages.forEach((_, i) => {
-      const d = document.createElement('div');
-      d.className = 'p-dot' + (i === 0 ? ' active' : '');
-      d.addEventListener('click', () => goToPage(i));
-      pageDotsBox.appendChild(d);
-    });
-    const pDots = document.querySelectorAll('.p-dot');
 
     function goToPage(index) {
       if (index < 0 || index >= pages.length || isAnimating) return;
       isAnimating = true;
       currentPage = index;
       deck.style.transform = `translateY(-${currentPage * 100}dvh)`;
-      pDots.forEach((d, i) => d.classList.toggle('active', i === currentPage));
       setTimeout(() => { isAnimating = false; }, 620);
     }
 
