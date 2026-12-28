@@ -30,7 +30,7 @@
       background: var(--bg-dark);
       font-family: 'Cormorant Garamond', serif;
       color: var(--ivory);
-      line-height: 1.5;
+      line-height: 1.45;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
     }
@@ -40,11 +40,11 @@
     /* Audio Button */
     .audio-btn {
       position: fixed;
-      top: 16px;
+      top: 14px;
       right: calc(50% - 204px);
       z-index: 950;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--gold);
       background: rgba(31, 6, 11, 0.85);
@@ -57,7 +57,7 @@
       backdrop-filter: blur(6px);
       box-shadow: 0 4px 14px rgba(0,0,0,0.45);
     }
-    @media (max-width: 460px) { .audio-btn { right: 16px; } }
+    @media (max-width: 460px) { .audio-btn { right: 14px; } }
 
     /* =========================================
        ROYAL SPLIT-CURTAIN OPENING
@@ -107,8 +107,8 @@
       pointer-events: none;
     }
     .crest-ring {
-      width: 116px;
-      height: 116px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
       background: radial-gradient(circle, #5d1725 0%, #24060c 100%);
@@ -124,12 +124,12 @@
     }
     .crest-mono {
       font-family: 'Cinzel', serif;
-      font-size: 27px;
+      font-size: 26px;
       letter-spacing: 3px;
       color: var(--gold-bright);
     }
     .crest-label {
-      margin-top: 18px;
+      margin-top: 16px;
       font-family: 'Montserrat', sans-serif;
       font-size: 9.5px;
       letter-spacing: 3.5px;
@@ -153,7 +153,7 @@
     }
 
     /* =========================================
-       PAGE 1: HERO (place-bg.png + smooth fade)
+       PAGE 1: HERO (place-bg.png — clean subtle edge fade, NO box blur)
        ========================================= */
     #page1 {
       min-height: 100dvh;
@@ -163,19 +163,20 @@
       align-items: center;
       text-align: center;
       background: url('place-bg.png') center/cover no-repeat var(--burgundy-deep);
-      padding: 160px 76px 110px;
+      padding: 150px 76px 100px;
       position: relative;
       overflow: hidden;
     }
 
+    /* Subtle edge blend only at the very bottom (75px instead of 150px box) */
     #page1::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 150px;
-      background: linear-gradient(to bottom, rgba(44,9,16,0) 0%, rgba(44,9,16,0.75) 60%, #2c0910 100%);
+      height: 75px;
+      background: linear-gradient(to bottom, rgba(44,9,16,0) 0%, #2c0910 100%);
       pointer-events: none;
       z-index: 1;
     }
@@ -234,7 +235,7 @@
 
     #page1 .scroll-hint {
       position: absolute;
-      bottom: 26px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 3;
@@ -244,7 +245,7 @@
       letter-spacing: 2.8px;
       text-transform: uppercase;
       color: var(--gold-bright);
-      text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
       cursor: pointer;
       animation: bounce 1.8s infinite;
     }
@@ -258,7 +259,7 @@
        SHARED SECTION STYLES (ROYAL DARK GOLD)
        ========================================= */
     .royal-section {
-      padding: 46px 20px;
+      padding: 40px 20px;
       text-align: center;
       position: relative;
       width: 100%;
@@ -266,20 +267,20 @@
 
     .eyebrow {
       font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
-      letter-spacing: 2.8px;
+      font-size: 8.5px;
+      letter-spacing: 2.6px;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .section-title {
       font-family: 'Cinzel', serif;
-      font-size: 22px;
-      letter-spacing: 2.8px;
+      font-size: 20px;
+      letter-spacing: 2.6px;
       text-transform: uppercase;
       color: var(--gold-bright);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
       font-weight: 500;
     }
 
@@ -288,8 +289,8 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin: 10px auto 22px;
-      width: 160px;
+      margin: 8px auto 18px;
+      width: 150px;
       color: var(--gold);
       font-size: 10px;
     }
@@ -304,11 +305,10 @@
       background: linear-gradient(to left, transparent, var(--gold));
     }
 
-    /* Subtle Reveal */
     .reveal {
-      opacity: 0.92;
-      transform: translateY(14px);
-      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0.94;
+      transform: translateY(12px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .reveal.visible {
       opacity: 1;
@@ -322,7 +322,7 @@
       position: relative;
       width: 260px;
       height: 238px;
-      margin: 10px auto 22px;
+      margin: 8px auto 18px;
       filter: drop-shadow(0 12px 26px rgba(0,0,0,0.55));
     }
 
@@ -381,7 +381,7 @@
       height: 100%;
       cursor: grab;
       touch-action: none;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.55s ease;
     }
 
     .scratch-hint {
@@ -390,25 +390,24 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--gold);
-      opacity: 0.8;
-      margin-bottom: 18px;
+      opacity: 0.82;
+      margin-bottom: 16px;
     }
 
-    /* Clean Countdown Bar below Heart */
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       max-width: 310px;
       margin: 0 auto;
-      padding: 16px 12px;
+      padding: 14px 10px;
       background: linear-gradient(160deg, rgba(72,17,28,0.65) 0%, rgba(44,9,16,0.9) 100%);
       border: 1px solid var(--gold-soft);
       border-radius: 6px;
     }
     .c-num {
       font-family: 'Cinzel', serif;
-      font-size: 22px;
+      font-size: 21px;
       color: var(--gold-bright);
       line-height: 1.1;
     }
@@ -427,15 +426,15 @@
        ========================================= */
     .gallery-frame {
       width: 100%;
-      max-width: 300px;
+      max-width: 295px;
       margin: 0 auto;
-      padding: 8px;
+      padding: 7px;
       background: var(--burgundy-card);
       border: 1px solid var(--gold);
       outline: 1px solid var(--gold-line);
       outline-offset: -4px;
       border-radius: 4px;
-      box-shadow: 0 18px 38px rgba(0,0,0,0.5);
+      box-shadow: 0 16px 34px rgba(0,0,0,0.5);
     }
     .slides {
       position: relative;
@@ -448,7 +447,7 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.55s ease;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -464,25 +463,25 @@
       display: flex;
       justify-content: center;
       gap: 7px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
     .dot {
-      width: 18px;
+      width: 16px;
       height: 2.5px;
       border: none;
       background: rgba(210,174,124,0.3);
       cursor: pointer;
       transition: background 0.3s, width 0.3s;
     }
-    .dot.active { background: var(--gold-bright); width: 26px; }
+    .dot.active { background: var(--gold-bright); width: 24px; }
 
     /* =========================================
-       ROYAL ITINERARY (FIXED — NO OVERFLOW)
+       ROYAL ITINERARY (FITS IN 1 SINGLE SCREEN)
        ========================================= */
     .timeline {
       position: relative;
       text-align: left;
-      padding-left: 20px;
+      padding-left: 18px;
       width: 100%;
       max-width: 360px;
       margin: 0 auto;
@@ -490,9 +489,9 @@
     .timeline::before {
       content: "";
       position: absolute;
-      left: 4px;
-      top: 14px;
-      bottom: 14px;
+      left: 3px;
+      top: 10px;
+      bottom: 10px;
       width: 1px;
       background: linear-gradient(to bottom, transparent, var(--gold), var(--gold), transparent);
     }
@@ -503,55 +502,54 @@
       background: linear-gradient(145deg, rgba(72,17,28,0.72) 0%, rgba(40,8,14,0.92) 100%);
       border: 1px solid var(--gold-soft);
       border-radius: 6px;
-      padding: 13px 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
-      word-wrap: break-word;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.32);
     }
     .event-card:last-child { margin-bottom: 0; }
     .event-card::before {
       content: "";
       position: absolute;
-      left: -20px;
-      top: 20px;
-      width: 8px;
-      height: 8px;
+      left: -18px;
+      top: 16px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--gold-bright);
-      box-shadow: 0 0 0 3px var(--burgundy-deep), 0 0 8px var(--gold);
+      box-shadow: 0 0 0 2.5px var(--burgundy-deep), 0 0 6px var(--gold);
     }
 
     .ev-date {
       font-family: 'Montserrat', sans-serif;
-      font-size: 8px;
-      letter-spacing: 1.4px;
+      font-size: 7.5px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
     .ev-title {
       font-family: 'Cinzel', serif;
-      font-size: 14.5px;
-      letter-spacing: 0.7px;
+      font-size: 13px;
+      letter-spacing: 0.6px;
       color: var(--ivory);
-      margin-bottom: 2px;
-      line-height: 1.25;
+      margin-bottom: 1px;
+      line-height: 1.2;
     }
     .ev-venue {
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-style: italic;
       color: rgba(248, 239, 226, 0.78);
-      margin-bottom: 8px;
+      margin-bottom: 5px;
     }
     .ev-btn {
       display: inline-block;
       font-family: 'Montserrat', sans-serif;
-      font-size: 8px;
-      letter-spacing: 1.5px;
+      font-size: 7.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--gold-bright);
       text-decoration: none;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border: 1px solid var(--gold-soft);
       border-radius: 3px;
     }
@@ -563,32 +561,32 @@
       display: flex;
       justify-content: center;
       gap: 24px;
-      margin: 20px 0 30px;
+      margin: 18px 0 26px;
     }
     .swatch {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
-      margin: 0 auto 7px;
+      margin: 0 auto 6px;
       box-shadow: 0 6px 16px rgba(0,0,0,0.4);
     }
     .sw-name {
       font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
-      letter-spacing: 1.5px;
+      font-size: 8px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--gold-bright);
     }
 
     footer {
-      padding: 16px 24px 64px;
+      padding: 12px 24px 60px;
       text-align: center;
     }
     .footer-arch {
-      max-width: 320px;
+      max-width: 315px;
       margin: 0 auto;
-      padding: 58px 24px 36px;
+      padding: 54px 22px 32px;
       border: 1px solid var(--gold);
       outline: 1px solid var(--gold-line);
       outline-offset: -7px;
@@ -598,15 +596,15 @@
     }
     .footer-names {
       font-family: 'Great Vibes', cursive;
-      font-size: 33px;
+      font-size: 32px;
       line-height: 1.25;
       color: var(--gold-bright);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .footer-meta {
       font-family: 'Montserrat', sans-serif;
-      font-size: 8px;
-      letter-spacing: 2.2px;
+      font-size: 7.5px;
+      letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--ivory);
       opacity: 0.82;
@@ -700,7 +698,7 @@
       </div>
     </section>
 
-    <!-- ITINERARY -->
+    <!-- ITINERARY (Fits cleanly on 1 single screen) -->
     <section class="royal-section" id="page4">
       <div class="reveal">
         <div class="eyebrow">The Celebrations</div>
@@ -740,12 +738,12 @@
     </section>
 
     <!-- DRESS CODE -->
-    <section class="royal-section" id="page5" style="padding-bottom: 24px;">
+    <section class="royal-section" id="page5" style="padding-bottom: 18px;">
       <div class="reveal">
         <div class="eyebrow">Dress Code</div>
         <div class="section-title">Royal Palette</div>
         <div class="gold-divider">◆</div>
-        <p style="font-size:15.5px; color:rgba(248,239,226,0.82); max-width:270px; margin:0 auto; font-style:italic;">
+        <p style="font-size:14.5px; color:rgba(248,239,226,0.82); max-width:260px; margin:0 auto; font-style:italic;">
           Shades of rich burgundy, ivory cream, and antique gold.
         </p>
         <div class="palette">
@@ -800,16 +798,15 @@
       }
     });
 
-    // Smooth Reveal
     const revealItems = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add('visible');
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.06 });
     revealItems.forEach(el => observer.observe(el));
 
-    // Heart Scratch to Reveal
+    // Heart Scratch to Reveal — auto-reveals with just a light scratch (8%)
     (function initHeartScratch() {
       const canvas = document.getElementById('heartScratchCanvas');
       if (!canvas) return;
@@ -851,7 +848,7 @@
         const pos = getPos(e);
         ctx.globalCompositeOperation = 'destination-out';
         ctx.beginPath();
-        ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+        ctx.arc(pos.x, pos.y, 30, 0, Math.PI * 2);
         ctx.fill();
         checkReveal();
       }
@@ -863,7 +860,8 @@
         for (let i = 3; i < data.length; i += 4) {
           if (data[i] < 128) cleared++;
         }
-        if (cleared / total > 0.30) {
+        // Auto-reveal quickly on a light scratch (8%)
+        if (cleared / total > 0.08) {
           revealed = true;
           canvas.style.opacity = '0';
           canvas.style.pointerEvents = 'none';
