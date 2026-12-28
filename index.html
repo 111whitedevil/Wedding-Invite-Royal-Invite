@@ -291,7 +291,7 @@
     .dot.active { background: var(--gold-bright); width: 24px; }
 
     /* =========================================
-       PAGE 4 & 5: ORNATE PLAQUE FRAMES (2 Boxes on Page 4, 1 Box on Page 5)
+       PAGE 4 & 5: ORNATE PLAQUE FRAMES (Extra safe padding)
        ========================================= */
     .events-stack {
       width: 100%;
@@ -308,9 +308,8 @@
       border: none;
       outline: none;
       box-shadow: none;
-      /* Generous safe padding so text stays cleanly inside the cream area */
-      padding: 34px 56px;
-      min-height: 175px;
+      padding: 38px 66px;
+      min-height: 185px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -319,18 +318,18 @@
     }
 
     .event-box.single-featured {
-      min-height: 220px;
-      padding: 40px 58px;
+      min-height: 225px;
+      padding: 44px 66px;
     }
 
     .event-box-title {
       font-family: 'Cinzel', serif;
-      font-size: 10.5px;
-      letter-spacing: 1px;
+      font-size: 9.8px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       font-weight: 700;
       color: #3a0d16;
-      line-height: 1.22;
+      line-height: 1.25;
       margin-bottom: 3px;
     }
 
@@ -345,7 +344,7 @@
     }
 
     .event-box-list {
-      font-size: 11px;
+      font-size: 10.6px;
       color: #4a2a2f;
       line-height: 1.32;
     }
@@ -361,22 +360,6 @@
       color: #6b474c;
       margin-top: 4px;
     }
-
-    .map-btn-box {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 5px 12px;
-      border: 1px solid #7c4d2b;
-      color: #3a0d16;
-      text-decoration: none;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 6.8px;
-      font-weight: 600;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      transition: background 0.25s;
-    }
-    .map-btn-box:hover { background: rgba(124, 77, 43, 0.14); }
 
     /* PAGE 6: VENUE */
     .venue-card {
@@ -527,7 +510,7 @@
         <div class="nav-hint" onclick="goToPage(4)">Swipe Up ↑</div>
       </section>
 
-      <!-- PAGE 5: ITINERARY PART 2 (3rd Box Featured) -->
+      <!-- PAGE 5: ITINERARY PART 2 (3rd Box Featured — Google Maps removed) -->
       <section class="page" id="page5">
         <div class="eyebrow">The Main Celebration</div>
         <div class="script-heading">Shubh Vivaah</div>
@@ -542,7 +525,6 @@
               <strong>07:00 PM onwards</strong> – Ashirwad Samaroh &amp; Sneh Bhoj
             </div>
             <div class="event-box-venue">Nakhrali Dhani, Rau (M.P.)</div>
-            <a class="map-btn-box" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Nakhrali+Dhani+Resort+%26+Marriage+Garden/@22.7204739,75.6638541,9.61z/data=!4m9!3m8!1s0x3962f9509ace66af:0xbf58761a9b6d6c90!5m2!4m1!1i2!8m2!3d22.6373436!4d75.799445!16s%2Fg%2F1trc3c13?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">View on Google Maps</a>
           </div>
         </div>
         <div class="nav-hint" onclick="goToPage(5)">Swipe Up ↑</div>
