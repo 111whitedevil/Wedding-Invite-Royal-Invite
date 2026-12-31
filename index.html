@@ -48,35 +48,6 @@
       overscroll-behavior: none;
     }
 
-    /* SAMPLE PIECE WATERMARK (Payment ke baad hata dena) */
-    .sample-watermark {
-      position: fixed;
-      inset: 0;
-      z-index: 990;
-      pointer-events: none;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      align-content: space-around;
-      justify-items: center;
-      row-gap: 48px;
-    }
-
-    .sample-watermark span {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: rgba(232, 207, 163, 0.22);
-      transform: rotate(-32deg);
-      white-space: nowrap;
-      user-select: none;
-      border: 1.5px solid rgba(232, 207, 163, 0.18);
-      padding: 4px 10px;
-      border-radius: 4px;
-    }
-
     /* Audio Button */
     .audio-btn {
       position: fixed;
@@ -390,14 +361,6 @@
 </head>
 <body>
 
-  <!-- SAMPLE PIECE WATERMARK (Payment ke baad hata dena) -->
-  <div class="sample-watermark" aria-hidden="true">
-    <span>SAMPLE PIECE</span><span>SAMPLE PIECE</span>
-    <span>SAMPLE PIECE</span><span>SAMPLE PIECE</span>
-    <span>SAMPLE PIECE</span><span>SAMPLE PIECE</span>
-    <span>SAMPLE PIECE</span><span>SAMPLE PIECE</span>
-  </div>
-
   <audio id="bgMusic" loop preload="auto">
     <source src="wedding-music.mp3" type="audio/mpeg" />
   </audio>
@@ -668,16 +631,26 @@
       dotsBox.appendChild(b);
     });
     const dots = document.querySelectorAll('.dot');
-    function go(n) { slides[idx].classList.remove('active'); dots[idx].classList.remove('active'); idx = (n + slides.length) % slides.length; slides[idx].classList.add('active'); dots[idx].classList.add('active'); }
-    function restartTimer() { if (slideTimer) clearInterval(slideTimer); slideTimer = setInterval(() => go(idx + 1), 5000); }
+    function go(n) {
+      slides[idx].classList.remove('active');
+      dots[idx].classList.remove('active');
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add('active');
+      dots[idx].classList.add('active');
+    }
+    function restartTimer() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => go(idx + 1), 3500);
+    }
     restartTimer();
-    let gStartX = 0, gEndX = 0;
-    slidesWrap.addEventListener('touchstart', (e) => { gStartX = e.touches[0].clientX; gEndX = gStartX; e.stopPropagation(); }, { passive: true });
-    slidesWrap.addEventListener('touchmove', (e) => { gEndX = e.touches[0].clientX; }, { passive: true });
-    slidesWrap.addEventListener('touchend', (e) => { e.stopPropagation(); const diffX = gStartX - gEndX; if (Math.abs(diffX) > 40) { if (diffX > 0) go(idx + 1); else go(idx - 1); restartTimer(); } }, { passive: true });
-    let gMouseDown = false, gMouseStartX = 0;
-    slidesWrap.addEventListener('mousedown', (e) => { e.stopPropagation(); gMouseDown = true; gMouseStartX = e.clientX; });
-    window.addEventListener('mouseup', (e) => { if (!gMouseDown) return; gMouseDown = false; const diffX = gMouseStartX - e.clientX; if (Math.abs(diffX) > 40) { if (diffX > 0) go(idx + 1); else go(idx - 1); restartTimer(); } });
+
+    let startX = 0;
+    slidesWrap.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    slidesWrap.addEventListener('touchend', (e) => {
+      const diffX = startX - e.changedTouches[0].clientX;
+      if (diffX > 30) { go(idx + 1); restartTimer(); }
+      else if (diffX < -30) { go(idx - 1); restartTimer(); }
+    }, { passive: true });
   </script>
 </body>
 </html>
